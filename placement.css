@@ -1,62 +1,510 @@
+/* ---------- Tokens (light mode) ---------- */
+:root {
+  --light-blue: rgba(173, 216, 230, 1);
+  --bg: #f2f2f7;
+  --surface: #ffffff;
+  --text: #000000;
+  --text-title: #1a1a1a;
+  --text-secondary: rgba(60, 60, 67, 0.6);
+  --tab-selected: #ededed;
+  --accent-blue: #0088ff;
+  --border-color: #e8e8e8;
 
-.project{
-    display:flex;
-}
-.setting{
-    
-    text-align:right;
-}
-.budget,.schedule{
-    padding:70px;
-    border-radius:20px;
-    background-color:aqua;
-}
+  --font: -apple-system, "SF Pro Text", "SF Pro", system-ui, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --card-radius: 28px;
+  --app-width: 393px;   /* used by signin.css */
+  --sidebar-w: 240px;
+  --gutter: 16px;
 
-.nav {
-    display:flex;
-    list-style:none;
-    justify-content:flex-start;
-    width:100%;
-    padding:0px;
-    margin:0px;
-    
-   
-}
+  --glass: rgba(255, 255, 255, 0.72);
+  --glass-strong: rgba(255, 255, 255, 0.85);
+  --hover: rgba(173, 216, 230, 0.35);
+  --line: rgba(0, 0, 0, 0.18);
+  --on-accent: #000000;
+  --on-accent-secondary: rgba(0, 0, 0, 0.6);
+  color-scheme: light;
 
-.li1 , .li2{
-    flex:1;
-    text-align:center;
-    background-color:aqua;
-    padding:30px;
-    border-radius:5px;
- 
-    
+  --glass-shadow:
+    1.25px 0 0 -0.75px #d0d0d0,
+    -1.25px 0 0 -0.75px #d0d0d0,
+    0 0 0 0.5px #e8e8e8,
+    0 8px 15px rgba(0, 0, 0, 0.04);
 }
 
+/* ---------- Dark mode (Settings > Dark Mode) ---------- */
+:root[data-theme="dark"] {
+  --light-blue: rgba(0, 0, 128, 1);          /* navy replaces light blue */
+  --bg: #0b0b1e;
+  --surface: #16163a;
+  --text: #ffffff;
+  --text-title: #f2f2f7;
+  --text-secondary: rgba(235, 235, 245, 0.62);
+  --tab-selected: rgba(255, 255, 255, 0.12);
+  --accent-blue: #5aa9ff;
+  --border-color: rgba(255, 255, 255, 0.14);
+  --glass: rgba(30, 30, 70, 0.78);
+  --glass-strong: rgba(22, 22, 58, 0.9);
+  --hover: rgba(0, 0, 128, 0.55);
+  --line: rgba(255, 255, 255, 0.14);
+  --on-accent: #ffffff;
+  --on-accent-secondary: rgba(255, 255, 255, 0.75);
+  color-scheme: dark;
 
-
-body{
-    height:100vh;
-    overflow:hidden;
-    margin:0px;
+  --glass-shadow:
+    0 0 0 0.5px rgba(255, 255, 255, 0.12),
+    0 8px 15px rgba(0, 0, 0, 0.3);
 }
 
-.ai,.message{
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  background: var(--bg);
+  transition: background-color 0.2s ease, color 0.2s ease;
+  color: var(--text);
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+body.menu-open { overflow: hidden; }
+h1, h2, p { margin: 0; }
+img { max-width: 100%; }
+button { font: inherit; color: inherit; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 2px; }
 
-    width:30px;
-    height:30px;
-    
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
 }
 
-.maincontain{
-    position:relative;
-
+/* Icon holder: every icon image is 24x24 (no inline styles needed) */
+.icon-slot { display: block; width: 24px; height: 24px; }
+.icon-slot img {
+  width: 24px; height: 24px;
+  object-fit: contain;
+  display: block;
+  border-radius: 50%;
+  /* Hides the white square behind .jpg icons so they blend into the circle colour */
+  mix-blend-mode: multiply;
+}
+/* Dark mode: flip the icons to white and hide their (now black) background */
+[data-theme="dark"] .icon-slot img {
+  filter: invert(1);
+  mix-blend-mode: screen;
 }
 
-.logobutton{
-    position:absolute;
-    left:500px;
+/* ---------- App layout (phone first) ---------- */
+.app {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-top: env(safe-area-inset-top, 0px);
+  /* room for the tab bar + floating AI/Chat buttons so content never hides behind them */
+  padding-bottom: calc(120px + env(safe-area-inset-bottom, 0px));
+}
+.workspace { min-width: 0; }
 
+/* ---------- Sidebar ---------- */
+/* Phone: slide-in drawer opened by the menu button.  Tablet+: always visible. */
+.sidebar {
+  position: fixed;
+  top: 0; bottom: 0; left: 0;
+  width: min(var(--sidebar-w), 82vw);
+  padding: calc(24px + env(safe-area-inset-top, 0px)) 12px 24px;
+  overflow-y: auto;
+  background: var(--surface);
+  border-right: 0.5px solid var(--line);
+  z-index: 50;
+  transform: translateX(-100%);
+  transition: transform 0.25s ease;
+  visibility: hidden;
+}
+.menu-open .sidebar { transform: none; visibility: visible; }
+
+.scrim {
+  position: fixed; inset: 0;
+  background: rgba(0, 0, 0, 0.3);
+  z-index: 40;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+.menu-open .scrim { opacity: 1; pointer-events: auto; }
+
+.sidebar__account { margin: 0 0 32px 8px; }
+.sidebar__nav { display: flex; flex-direction: column; gap: 6px; }
+
+.side-item {
+  display: flex; align-items: center;
+  min-height: 44px; padding: 0 12px;
+  border-radius: 12px;
+  font-size: 15px; letter-spacing: -0.23px;
+}
+.side-item:hover { background: var(--hover); }
+.side-item[aria-current="page"] { background: var(--light-blue); color: var(--on-accent); font-weight: 600; }
+
+.tablet-only { display: none; }
+.phone-only { display: grid; }
+
+/* ---------- Top navigation ---------- */
+.home-nav {
+  display: flex; align-items: center;
+  gap: 8px;
+  padding: 16px var(--gutter) 8px;
+}
+.home-nav__title {
+  flex: 1; min-width: 0;
+  font-size: clamp(26px, 8vw, 34px);
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  color: var(--text-title);
+  overflow-wrap: anywhere;
 }
 
+/* ---------- Glass buttons ---------- */
+.glass-btn {
+  display: grid; place-items: center;
+  flex-shrink: 0;
+  width: 44px; height: 44px;
+  padding: 0; border: 0;
+  border-radius: 1000px;
+  background: var(--glass);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  position: relative;
+}
+.glass-btn--tint { background: var(--light-blue); }
+.glass-btn--lg { width: 50px; height: 50px; }
+.glass-btn[aria-current="page"] { outline: 2px solid var(--accent-blue); outline-offset: 2px; }
 
+/* ---------- Main content ---------- */
+.dashboard {
+  display: flex; flex-direction: column;
+  gap: 16px;
+  padding: 8px var(--gutter) 0;
+  width: 100%;
+}
+.project-summary {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px;
+}
+.project-summary__details { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.project-summary__name { font-size: 15px; color: var(--text-secondary); }
+.project-summary__type { font-size: 20px; line-height: 1.25; font-weight: 700; overflow-wrap: anywhere; }
+
+/* ---------- Cards ---------- */
+.card {
+  display: block;
+  padding: 20px;
+  min-height: 160px;
+  border-radius: var(--card-radius);
+  background: var(--surface);
+}
+.card__heading {
+  font-size: 17px; line-height: 22px;
+  font-weight: 600; letter-spacing: -0.43px;
+  color: var(--text-title);
+}
+.card__text { margin-top: 10px; color: var(--text-secondary); font-size: 15px; line-height: 1.4; }
+.card--budget { min-height: 182px; background: var(--light-blue); }
+.card--budget .card__heading { color: var(--on-accent); }
+.card--budget .card__text { color: var(--on-accent-secondary); }
+.card--calendar { min-height: 216px; }
+.card--link { transition: transform 0.15s ease, box-shadow 0.15s ease; }
+.card--link:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06); }
+
+/* Buttons inside cards */
+.btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 40px; padding: 8px 16px;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  background: var(--surface);
+  font-size: 15px;
+  cursor: pointer;
+}
+.btn--primary { background: var(--accent-blue); border-color: var(--accent-blue); color: #fff; }
+
+.link-list { display: flex; flex-direction: column; margin-top: 12px; }
+.link-list a {
+  padding: 12px 0;
+  color: var(--accent-blue);
+  border-bottom: 1px solid var(--border-color);
+}
+.link-list a:last-child { border-bottom: 0; }
+
+.mode-group { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+.radio-row { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 8px; margin-top: 16px;
+}
+.photo-grid img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; }
+
+/* ---------- Floating AI / Chat buttons ---------- */
+/* Phone: a small row above the tab bar, on the right, so it never covers content in the middle */
+.floating {
+  position: fixed;
+  right: var(--gutter);
+  bottom: calc(98px + env(safe-area-inset-bottom, 0px));
+  z-index: 20;
+  pointer-events: none;
+}
+.floating__stack { display: flex; flex-direction: row; align-items: flex-end; gap: 10px; }
+.floating__item { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.floating__label { font-size: 10px; line-height: 12px; font-weight: 600; }
+.floating .glass-btn { pointer-events: auto; }
+/* Camera button: only on tablet/desktop (phones have Camera in the bottom bar) */
+.floating__item--camera { display: none; }
+
+/* ---------- Bottom tab bar: phone only ---------- */
+.tab-bar {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  display: flex; justify-content: center;
+  padding: 12px var(--gutter) calc(16px + env(safe-area-inset-bottom, 0px));
+  pointer-events: none;
+  z-index: 20;
+}
+.tab-bar__pill {
+  display: flex; align-items: center;
+  width: min(100%, 340px);
+  padding: 4px 6px;
+  border-radius: 1000px;
+  background: var(--glass-strong);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  pointer-events: auto;
+}
+.tab {
+  flex: 1; min-width: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 2px;
+  height: 54px;
+  padding: 6px 4px;
+  border-radius: 100px;
+}
+.tab--selected { background: var(--tab-selected); }
+.tab__label {
+  font-size: 10px; line-height: 12px; font-weight: 600;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;
+}
+.tab--selected .tab__label { color: var(--accent-blue); }
+
+/* Phones: push page content above the floating row as well */
+@media (max-width: 767px) {
+  .app { padding-bottom: calc(190px + env(safe-area-inset-bottom, 0px)); }
+}
+
+/* =====================================================
+   Tablet and up (768px+): sidebar always visible, no tab bar
+   ===================================================== */
+@media (min-width: 768px) {
+  .phone-only, .tab-bar, .scrim { display: none; }
+  .tablet-only { display: grid; }
+
+  .app { padding-left: var(--sidebar-w); padding-bottom: 40px; }
+
+  .sidebar {
+    width: var(--sidebar-w);
+    transform: none;
+    visibility: visible;
+    transition: none;
+    padding-top: calc(32px + env(safe-area-inset-top, 0px));
+    z-index: 5;
+  }
+  .sidebar__account { margin: 0 0 48px 12px; }
+
+  .home-nav { gap: 10px; min-height: 84px; padding: 20px 24px 0; }
+  .home-nav__title { font-size: 20px; line-height: 24px; font-weight: 600; letter-spacing: -0.43px; }
+  .home-nav .glass-btn { width: 50px; height: 50px; }
+
+  .dashboard {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    padding: 28px 24px 0;
+    padding-right: 100px; /* keep clear of floating buttons */
+  }
+  .dashboard > .project-summary,
+  .dashboard > .card:only-of-type,
+  .dashboard > .card:not(.card--budget):not(.card--calendar) { grid-column: 1 / -1; }
+
+  .project-summary__name { font-size: 17px; }
+  .project-summary__type { font-size: 22px; }
+
+  .card { border-radius: 30px; min-height: 200px; }
+  .card--budget, .card--calendar { min-height: 256px; }
+
+  .floating { right: 24px; bottom: calc(28px + env(safe-area-inset-bottom, 0px)); }
+  .floating__stack { flex-direction: column; gap: 20px; }
+  .floating__item--camera { display: flex; }
+}
+
+/* Desktop: keep content readable */
+@media (min-width: 1100px) {
+  .dashboard { max-width: 1040px; }
+}
+
+/* Very small phones */
+@media (max-width: 359px) {
+  :root { --gutter: 12px; }
+  .card { padding: 16px; }
+  .glass-btn--lg { width: 44px; height: 44px; }
+}
+
+/* =====================================================
+   Hover labels for icon buttons (only on devices with a mouse)
+   ===================================================== */
+@media (hover: hover) {
+  .glass-btn[aria-label]::after {
+    content: attr(aria-label);
+    position: absolute;
+    top: calc(100% + 8px); right: 0;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.82);
+    color: #fff;
+    font-size: 12px; line-height: 16px; font-weight: 500;
+    white-space: nowrap;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.15s ease;
+    z-index: 60;
+  }
+  .sidebar__account::after { right: auto; left: 0; }
+  .floating .glass-btn::after {
+    top: auto; bottom: calc(100% + 8px); right: 0;
+  }
+  .glass-btn:hover { z-index: 60; }
+  .glass-btn:hover::after, .glass-btn:focus-visible::after { opacity: 1; }
+}
+@media (hover: hover) and (min-width: 768px) {
+  .floating .glass-btn::after {
+    top: 50%; bottom: auto;
+    right: calc(100% + 10px);
+    transform: translateY(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+/* =====================================================
+   Motion & polish (works on phone, tablet and desktop)
+   ===================================================== */
+:root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --accent-deep: color-mix(in srgb, var(--light-blue) 62%, #1f5f8b);
+  --lift-shadow: 0 14px 30px -12px rgba(20, 60, 90, 0.28);
+}
+:root[data-theme="dark"] {
+  --accent-deep: color-mix(in srgb, var(--light-blue) 70%, #3b3bd6);
+  --lift-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.6);
+}
+
+/* 1. Page opens: content fades up, cards one after another */
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.home-nav, .dashboard > * { animation: rise 0.6s var(--ease-out) both; }
+.dashboard > *:nth-child(1) { animation-delay: 0.05s; }
+.dashboard > *:nth-child(2) { animation-delay: 0.12s; }
+.dashboard > *:nth-child(3) { animation-delay: 0.19s; }
+.dashboard > *:nth-child(4) { animation-delay: 0.26s; }
+.dashboard > *:nth-child(5) { animation-delay: 0.33s; }
+
+/* 2. Sidebar: sliding accent bar on the current page, soft hover */
+.side-item {
+  position: relative;
+  transition: background-color 0.25s ease, color 0.25s ease, padding-left 0.3s var(--ease-out);
+}
+.side-item::before {
+  content: "";
+  position: absolute; left: -12px; top: 10px; bottom: 10px;
+  width: 4px; border-radius: 0 4px 4px 0;
+  background: var(--accent-deep);
+  transform: scaleY(0); transition: transform 0.35s var(--ease-spring);
+}
+.side-item[aria-current="page"]::before { transform: scaleY(1); }
+.side-item:hover { padding-left: 16px; }
+
+/* 3. Cards: lift on hover, featured card gets a gradient + arrow button */
+.card { transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out), background-color 0.3s ease; position: relative; }
+.card--budget {
+  background: linear-gradient(135deg, var(--light-blue) 0%, var(--accent-deep) 100%);
+}
+.card__arrow {
+  position: absolute; top: 16px; right: 16px;
+  display: grid; place-items: center;
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--surface); color: var(--text);
+  box-shadow: 0 0 0 1px var(--border-color);
+  transition: transform 0.4s var(--ease-spring), background-color 0.25s ease, color 0.25s ease;
+}
+.card--budget .card__arrow { background: rgba(255, 255, 255, 0.9); color: #000; box-shadow: none; }
+.card__arrow svg { width: 16px; height: 16px; }
+@media (hover: hover) {
+  .card--link:hover { transform: translateY(-4px); box-shadow: var(--lift-shadow); }
+  .card--link:hover .card__arrow { transform: rotate(45deg); background: var(--accent-deep); color: #fff; }
+  .card--budget.card--link:hover .card__arrow { background: #fff; color: #000; }
+}
+.card--link:active { transform: scale(0.985); }
+
+/* 4. Round icon buttons: gentle grow + ring on hover, press-in on tap */
+.glass-btn { transition: transform 0.3s var(--ease-spring), box-shadow 0.25s ease, background-color 0.25s ease; }
+@media (hover: hover) {
+  .glass-btn:hover { transform: translateY(-2px) scale(1.06); box-shadow: var(--glass-shadow), 0 0 0 4px color-mix(in srgb, var(--light-blue) 45%, transparent); }
+}
+.glass-btn:active { transform: scale(0.92); }
+
+/* 5. Text buttons: pill shape, hover darkens, press-in */
+.btn { border-radius: 1000px; transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease; }
+@media (hover: hover) {
+  .btn:hover { border-color: var(--accent-deep); box-shadow: 0 6px 14px -8px rgba(0, 0, 0, 0.35); transform: translateY(-1px); }
+  .btn--primary:hover { background: color-mix(in srgb, var(--accent-blue) 82%, #000); }
+}
+.btn:active { transform: scale(0.96); }
+
+/* 6. Bottom tab bar: selected pill pops, icons bounce on tap */
+.tab { transition: background-color 0.3s ease, transform 0.3s var(--ease-spring); }
+.tab .icon-slot { transition: transform 0.35s var(--ease-spring); }
+.tab--selected .icon-slot { transform: translateY(-1px) scale(1.08); }
+.tab:active { transform: scale(0.94); }
+
+/* 7. Links in lists slide on hover */
+.link-list a { transition: padding-left 0.3s var(--ease-out), color 0.2s ease; }
+@media (hover: hover) { .link-list a:hover { padding-left: 8px; } }
+
+/* 8. Light/Dark: colours fade instead of snapping */
+.card, .sidebar, .glass-btn, .tab-bar__pill, .side-item, .btn { transition-property: transform, box-shadow, background-color, color, border-color, padding-left; }
+
+/* 9. Settings: Light/Dark as a segmented switch */
+.segmented {
+  display: inline-flex; gap: 4px; padding: 4px; margin-top: 16px;
+  border-radius: 1000px; background: var(--bg);
+  box-shadow: inset 0 0 0 1px var(--border-color);
+}
+.segmented label { position: relative; cursor: pointer; }
+.segmented input { position: absolute; opacity: 0; pointer-events: none; }
+.segmented span {
+  display: block; padding: 9px 18px; border-radius: 1000px; font-size: 15px;
+  transition: background-color 0.3s var(--ease-out), color 0.3s ease, box-shadow 0.3s ease;
+}
+.segmented input:checked + span { background: var(--light-blue); color: var(--on-accent); font-weight: 600; box-shadow: 0 4px 10px -6px rgba(0,0,0,.4); }
+.segmented input:focus-visible + span { outline: 2px solid var(--accent-blue); outline-offset: 2px; }
+
+/* Anyone who turns off motion in their device settings gets no animation */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Keep hover labels of the top buttons above the cards */
+.home-nav { position: relative; z-index: 10; }
+.project-summary { position: relative; z-index: 9; }

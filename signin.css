@@ -1,0 +1,128 @@
+/* Sign-in page. Needs placement.css loaded first (tokens + base). */
+
+:root {
+  /* A darker shade of your light blue, used only for small link text
+     so it stays readable on the light background. */
+  --link: rgb(31, 98, 125);
+}
+
+/* Dark mode: lighter link colour so it reads on the dark background */
+:root[data-theme="dark"] { --link: #8fb8ff; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.signin {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+  max-width: var(--app-width);
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: 0 24px 80px;
+}
+
+.signin__title {
+  font-size: 34px;
+  line-height: 41px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: var(--text);
+}
+
+.signin__form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.field-group {
+  border-radius: 28px;
+  background: var(--surface);
+}
+
+.field {
+  position: relative;
+  height: 56px;
+  margin: 0 16px;
+}
+
+.field + .field { border-top: 0.5px solid var(--line); }
+
+.field input,
+.field select {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 17px;
+  letter-spacing: -0.43px;
+  color: var(--text);
+  border-radius: 12px;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.field input::placeholder { color: var(--text-secondary); }
+
+.field--select select { padding-right: 32px; cursor: pointer; }
+
+.field__icon {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.field input:focus-visible,
+.field select:focus-visible {
+  outline: 2px solid var(--light-blue);
+  outline-offset: 4px;
+}
+
+.signin__submit {
+  height: 52px;
+  border: 0;
+  border-radius: 1000px;
+  background: var(--light-blue);
+  color: var(--on-accent);
+  font-size: 17px;
+  font-weight: 590;
+  letter-spacing: -0.43px;
+}
+
+.signin__submit:active { filter: brightness(0.96); }
+
+.signin__submit:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+.signin__links {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 14px;
+}
+
+.signin__links a {
+  font-size: 15px;
+  line-height: 20px;
+  letter-spacing: -0.23px;
+  color: var(--link);
+}
+
+.signin__links a:hover { text-decoration: underline; }

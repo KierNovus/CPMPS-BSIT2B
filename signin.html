@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sign in · CPMS</title>
+  <link rel="stylesheet" href="placement.css">
+  <link rel="stylesheet" href="signin.css">
+  <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('cpms-theme')||'light')}catch(e){}</script>
+</head>
+<body>
+  <main class="signin">
+    <h1 class="signin__title">Sign in</h1>
+
+    <form class="signin__form" action="user.html" method="get">
+      <div class="field-group">
+        <div class="field">
+          <label class="visually-hidden" for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="Email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label class="visually-hidden" for="password">Password</label>
+          <input id="password" name="password" type="password" placeholder="Password" autocomplete="current-password" required>
+        </div>
+        <div class="field field--select">
+          <label class="visually-hidden" for="role">Professional role</label>
+          <select id="role" name="role" required>
+            <option value="" disabled selected>Select professional role</option>
+            <option value="general-contractor">General Contractor</option>
+            <option value="subcontractor">Subcontractor</option>
+            <option value="client">Client</option>
+            <option value="consultant">Consultant</option>
+          </select>
+          <svg class="field__icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+
+      <button class="signin__submit" type="submit">Sign in</button>
+    </form>
+
+    <div class="signin__links">
+      <a href="#">Forgot password?</a>
+      <a href="#">Create account</a>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Issues · CPMS</title>
+  <link rel="stylesheet" href="placement.css">
+  <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('cpms-theme')||'light')}catch(e){}</script>
+</head>
+<body>
+  <div class="app">
+
+    <!-- Sidebar: always visible on tablet+, slide-in drawer on phones -->
+    <aside class="sidebar" id="sidebar" aria-label="Project navigation">
+      <a class="glass-btn glass-btn--lg glass-btn--tint sidebar__account" href="user.html" aria-label="Home">
+        <span class="icon-slot" aria-hidden="true"><img src="websitelogo.jpg" alt=""></span>
+      </a>
+      <nav class="sidebar__nav" aria-label="Project sections">
+        <a class="side-item" href="user.html">Home</a>
+        <a class="side-item" href="file.html">File Manager</a>
+        <a class="side-item" href="gallery.html">Gallery</a>
+        <a class="side-item" href="rfi.html">RFIs</a>
+        <a class="side-item" href="report.html" aria-current="page">Issues</a>
+        <a class="side-item" href="order.html">Change Orders</a>
+        <a class="side-item" href="notes.html">Notes</a>
+        <a class="side-item" href="project_report.html">Project reports</a>
+      </nav>
+    </aside>
+    <div class="scrim" aria-hidden="true"></div>
+
+    <div class="workspace">
+      <header class="home-nav">
+        <h1 class="home-nav__title">Issues</h1>
+        <a class="glass-btn tablet-only" href="notification.html" aria-label="Notifications">
+          <span class="icon-slot" aria-hidden="true"><img src="nav.jpg" alt=""></span>
+        </a>
+        <a class="glass-btn glass-btn--tint" href="setting.html" aria-label="Settings">
+          <span class="icon-slot" aria-hidden="true"><img src="setting.jpg" alt=""></span>
+        </a>
+      </header>
+
+      <main class="dashboard">
+        <section class="project-summary">
+          <div class="project-summary__details">
+            <p class="project-summary__name">Issues</p>
+
+          </div>
+          <button class="glass-btn phone-only" type="button" aria-label="Project menu"
+                  aria-controls="sidebar" aria-expanded="false" data-menu-toggle>
+            <span class="icon-slot" aria-hidden="true"><img src="menu-icon.svg" alt=""></span>
+          </button>
+        </section>
+
+        <section class="card">
+          <h2 class="card__heading">Issues</h2>
+          <p class="card__text">Track and resolve project issues.</p>
+        </section>
+      </main>
+    </div>
+
+    <!-- Floating buttons: AI assistant and Messages -->
+    <div class="floating">
+      <div class="floating__stack">
+        <div class="floating__item floating__item--camera">
+          <a href="camera.html" class="glass-btn glass-btn--lg" aria-label="Camera">
+            <span class="icon-slot" aria-hidden="true"><img src="cameralogo.jpg" alt=""></span>
+          </a>
+          <span class="floating__label" aria-hidden="true">Camera</span>
+        </div>
+        <div class="floating__item">
+          <a href="ai.html" class="glass-btn glass-btn--lg" aria-label="Project assistant">
+            <span class="icon-slot" aria-hidden="true"><img src="ai.jpg" alt=""></span>
+          </a>
+          <span class="floating__label" aria-hidden="true">AI</span>
+        </div>
+        <div class="floating__item">
+          <a href="message.html" class="glass-btn glass-btn--lg" aria-label="Messages">
+            <span class="icon-slot" aria-hidden="true"><img src="messages.jpg" alt=""></span>
+          </a>
+          <span class="floating__label" aria-hidden="true">Chat</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom navigation: phone only -->
+    <nav class="tab-bar" aria-label="Main">
+      <div class="tab-bar__pill">
+        <a class="tab" href="user.html">
+          <span class="icon-slot" aria-hidden="true"><img src="Home.jpg" alt=""></span>
+          <span class="tab__label">Home</span>
+        </a>
+        <a class="tab" href="camera.html">
+          <span class="icon-slot" aria-hidden="true"><img src="cameralogo.jpg" alt=""></span>
+          <span class="tab__label">Camera</span>
+        </a>
+        <a class="tab" href="notification.html">
+          <span class="icon-slot" aria-hidden="true"><img src="nav.jpg" alt=""></span>
+          <span class="tab__label">Notifications</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+  <script src="nav.js"></script>
+</body>
+</html>
