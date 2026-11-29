@@ -1,0 +1,62 @@
+
+.project{
+    display:flex;
+}
+.setting{
+    
+    text-align:right;
+}
+.budget,.schedule{
+    padding:70px;
+    border-radius:20px;
+    background-color:aqua;
+}
+
+.nav {
+    display:flex;
+    list-style:none;
+    justify-content:flex-start;
+    width:100%;
+    padding:0px;
+    margin:0px;
+    
+   
+}
+
+.li1 , .li2{
+    flex:1;
+    text-align:center;
+    background-color:aqua;
+    padding:30px;
+    border-radius:5px;
+ 
+    
+}
+
+
+
+body{
+    height:100vh;
+    overflow:hidden;
+    margin:0px;
+}
+
+.ai,.message{
+
+    width:30px;
+    height:30px;
+    
+}
+
+.maincontain{
+    position:relative;
+
+}
+
+.logobutton{
+    position:absolute;
+    left:500px;
+
+}
+
+
