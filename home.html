@@ -5,8 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Home · CPMS</title>
   <link rel="stylesheet" href="placement.css">
+  <link rel="stylesheet" href="home-cal.css">
+  <link rel="stylesheet" href="home-budget.css">
+  <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('cpms-theme')||'light')}catch(e){}</script>
 </head>
 <body>
+  <!-- soft static glow, same as the sign-in page -->
+  <div class="bud-bg" aria-hidden="true"><span class="a"></span><span class="b"></span></div>
+
   <div class="app">
 
     <!-- Sidebar: always visible on tablet+, slide-in drawer on phones -->
@@ -49,31 +55,73 @@
 
       <main class="dashboard">
         <section class="project-summary">
-          <div class="project-summary__details">
-            <p class="project-summary__name">Project name</p>
-            <p class="project-summary__type">Commercial building</p>
-          </div>
+          <button class="project-summary__details project-summary__open" type="button" id="contractBtn" aria-haspopup="dialog" aria-expanded="false" aria-label="Commercial building, open contract details">
+            <span class="pj-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V6.5L13 3v18"/><path d="M13 9l7 2.5V21"/><path d="M2.5 21h19"/><path d="M8 8.5v.01M8 12v.01M8 15.5v.01M17 14.5v.01M17 18v.01"/></svg></span>
+            <span class="pj-txt"><span class="project-summary__name">Project name</span><span class="project-summary__type">Commercial building</span></span>
+            <span class="pj-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+          </button>
           <button class="glass-btn phone-only" type="button" aria-label="Project menu"
                   aria-controls="sidebar" aria-expanded="false" data-menu-toggle>
             <span class="icon-slot" aria-hidden="true"><img src="menu-icon.svg" alt=""></span>
           </button>
         </section>
 
-        <a class="card card--budget card--link" href="budget.html">
-          <h2 class="card__heading">Budget</h2>
-          <p class="card__text">View budget overview</p>
-        </a>
+        <dialog class="cd" id="contractDlg" aria-labelledby="cd-h">
+          <header class="cd__head">
+            <div class="cd__heads">
+              <p class="cd__eyebrow">Contract details</p>
+              <h2 class="cd__title" id="cd-h">Commercial building</h2>
+              <span class="cd__no" id="cdNo"></span>
+            </div>
+            <button class="glass-btn" type="button" id="cdClose" aria-label="Close">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+          </header>
+          <div class="cd__body">
+            <div id="cdHero"></div>
+            <p class="cd__sub cd-a">Contract</p>
+            <dl class="cd-kv" id="kvMain"></dl>
+            <p class="cd__sub cd-a">Contract parties</p>
+            <div class="cd-parties" id="kvParties"></div>
+            <p class="card__text cd-a">Main contract between the client and the general contractor. Subcontractors and consultants have their own separate contracts.</p>
+            <div class="btn-row cd-a"><a class="btn btn--primary" href="budget.html">Open Budget</a></div>
+          </div>
+        </dialog>
 
-        <a class="card card--calendar card--link" href="schedule.html">
+        <section class="card card--budget">
+          <h2 class="card__heading">Budget</h2>
+          <a class="card__arrow" href="budget.html" aria-label="Open budget"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+          <div class="budsum" id="budSummary">
+            <p class="budsum__label">Contract amount</p>
+            <p class="budsum__amount" id="bsAmount"></p>
+            <div class="budsum__bar" id="bsBar" role="progressbar" aria-label="Percent of contract paid" aria-valuemin="0" aria-valuemax="100"><span id="bsFill"></span></div>
+            <p class="budsum__line" id="bsPaid"></p>
+            <p class="budsum__line budsum__next" id="bsNext"></p>
+          </div>
+        </section>
+
+        <section class="card card--calendar">
           <h2 class="card__heading">Calendar</h2>
-          <p class="card__text">View schedule and deadlines</p>
-        </a>
+          <a class="card__arrow" href="schedule.html" aria-label="Open calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+          <div class="calsum" id="calSummary" aria-live="polite">
+            <div class="calsum__wx" id="csWx"></div>
+            <p class="calsum__label" id="csLabel">Today</p>
+            <ul class="calsum__list" id="csList"></ul>
+            <p class="calsum__next" id="csNext"></p>
+          </div>
+        </section>
       </main>
     </div>
 
     <!-- Floating buttons: AI assistant and Messages -->
     <div class="floating">
       <div class="floating__stack">
+        <div class="floating__item floating__item--camera">
+          <a href="camera.html" class="glass-btn glass-btn--lg" aria-label="Camera">
+            <span class="icon-slot" aria-hidden="true"><img src="cameralogo.jpg" alt=""></span>
+          </a>
+          <span class="floating__label" aria-hidden="true">Camera</span>
+        </div>
         <div class="floating__item">
           <a href="ai.html" class="glass-btn glass-btn--lg" aria-label="Project assistant">
             <span class="icon-slot" aria-hidden="true"><img src="ai.jpg" alt=""></span>
@@ -109,5 +157,9 @@
 
   </div>
   <script src="nav.js"></script>
+  <script src="calendar-data.js"></script>
+  <script src="home-cal.js"></script>
+  <script src="budget-data.js"></script>
+  <script src="home-budget.js"></script>
 </body>
 </html>
