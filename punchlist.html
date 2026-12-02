@@ -75,9 +75,9 @@
             </div>
             <div class="punch-stats">
               <div class="punch-stat" style="--c:#d64545"><small>Open</small><b id="sO">1</b><em>Not started</em></div>
-              <div class="punch-stat" style="--c:#c9820a"><small>In progress</small><b id="sP">1</b><em>Being fixed</em></div>
-              <div class="punch-stat" style="--c:#2e8b57"><small>Fixed</small><b id="sF">1</b><em>Checked and closed</em></div>
-              <div class="punch-stat"><small>Ready for hand over</small><b id="sR">33%</b><em id="sRn">1 of 3 items fixed</em></div>
+              <div class="punch-stat" style="--c:#c9820a"><small>In progress</small><b id="sP">0</b><em>Being fixed</em></div>
+              <div class="punch-stat" style="--c:#2e8b57"><small>Fixed</small><b id="sF">0</b><em>Checked and closed</em></div>
+              <div class="punch-stat"><small>Ready for hand over</small><b id="sR">0%</b><em id="sRn">0 of 1 items fixed</em></div>
             </div>
           </section>
 
@@ -87,10 +87,10 @@
             <p class="card__text">Tap an item to see where it is, who fixes it and what happened.</p>
 
             <div class="punch-filters" role="radiogroup" aria-label="Filter items">
-              <label class="punch-filter"><input type="radio" name="pf" id="f-all" checked>All <i id="cAll">3</i></label>
+              <label class="punch-filter"><input type="radio" name="pf" id="f-all" checked>All <i id="cAll">1</i></label>
               <label class="punch-filter"><input type="radio" name="pf" id="f-open">Open <i id="cOpen">1</i></label>
-              <label class="punch-filter"><input type="radio" name="pf" id="f-prog">In progress <i id="cProg">1</i></label>
-              <label class="punch-filter"><input type="radio" name="pf" id="f-done">Fixed <i id="cDone">1</i></label>
+              <label class="punch-filter"><input type="radio" name="pf" id="f-prog">In progress <i id="cProg">0</i></label>
+              <label class="punch-filter"><input type="radio" name="pf" id="f-done">Fixed <i id="cDone">0</i></label>
             </div>
 
             <ul data-flow-list="punch" hidden></ul>
@@ -116,31 +116,6 @@
                 </details>
               </li>
 
-              <li class="punch-item" data-s="prog" style="--c:#c9820a;--i:1">
-                <details>
-                  <summary>
-                    <span><span class="punch-item__id">#002 · Tiling</span><b>Cracked tile at the entrance</b><small>Level 1 entrance · Site team</small></span>
-                    <span class="punch-item__right"><span class="punch-pill" style="--p:#0088ff">In progress</span><small>Due Dec 8</small></span>
-                    <svg class="punch-item__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-                  </summary>
-                  <div class="punch-item__body">
-                    <p>Two tiles cracked by equipment. Replacement tiles are on order.</p>
-                  </div>
-                </details>
-              </li>
-
-              <li class="punch-item" data-s="done" style="--c:#2e8b57;--i:2">
-                <details>
-                  <summary>
-                    <span><span class="punch-item__id">#001 · Carpentry</span><b>Door lock misaligned</b><small>Level 1 office · Site team</small></span>
-                    <span class="punch-item__right"><span class="punch-pill">Fixed</span><small>Nov 28</small></span>
-                    <svg class="punch-item__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-                  </summary>
-                  <div class="punch-item__body">
-                    <p>Strike plate moved. Lock now closes and opens smoothly. Checked by the GC.</p>
-                  </div>
-                </details>
-              </li>
             </ul>
           </section>
 
@@ -149,7 +124,7 @@
             <h2 class="card__heading" id="cat-h">By location</h2>
             <p class="card__text">Open and in-progress items only.</p>
             <ul class="punch-bars">
-              <li style="--c:#0088ff;--w:100%"><span>Level 1</span><b>1</b></li>
+              <li style="--c:#0088ff;--w:0%"><span>Level 1</span><b>0</b></li>
               <li style="--c:#c9820a;--w:100%"><span>Level 2</span><b>1</b></li>
               <li style="--c:#2e8b57;--w:0%"><span>Level 3</span><b>0</b></li>
             </ul>

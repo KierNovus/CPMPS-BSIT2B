@@ -121,7 +121,6 @@
   }
 
   function appendMsg(t, m) {
-    var lastB = log.querySelector('.msg:not(.typing):last-of-type');
     var prev = t.msgs.length > 1 ? t.msgs[t.msgs.length - 2] : null;
     if (!prev || dayKey(prev.ts) !== dayKey(m.ts)) log.appendChild(h('div', 'dsep', dayName(m.ts)));
     log.appendChild(bubble(t, m, 'is-new'));

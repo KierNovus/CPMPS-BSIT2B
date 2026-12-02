@@ -31,12 +31,8 @@
 
     // ---- Payment schedule: [name, % of revised contract, status, due/paid date (days from today)] ----
     var plan = [
-      ['Down payment',               15, 'paid',     -140],
-      ['Foundation',                 20, 'paid',      -95],
-      ['Structural, Levels 1 to 2',  25, 'pending',     8],
-      ['Roofing',                    15, 'upcoming',   66],
-      ['Finishes and fixtures',      15, 'upcoming',  150],
-      ['Final payment at handover',  10, 'upcoming',  215]
+      ['Foundation',                 50, 'paid',      -95],
+      ['Structural, Levels 1 to 2',  50, 'pending',     8]
     ];
     var milestones = plan.map(function (p) {
       var due = addDays(t, p[3]);

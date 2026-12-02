@@ -58,22 +58,8 @@
   function events(now) {
     var list = [];
     function add(o, title, type, time, note) { list.push({ d: iso(addDays(now, o)), title: title, type: type, time: time, t24: to24(time), note: note || '' }); }
-    add(-2, 'Concrete pour: Level 2 slab', 'milestone', '7:00 am', 'Curing starts, no loads for 7 days');
-    add(0,  'Toolbox talk and safety briefing', 'meeting', '7:30 am', 'All crews, site office');
-    add(0,  'RFI #014 response due: beam detail', 'deadline', '5:00 pm', 'Waiting on consultant');
-    add(1,  'Rebar delivery: Level 3', 'delivery', '8:00 am', 'Check tags against the delivery receipt');
-    add(1,  'Electrical rough-in inspection', 'inspection', '10:00 am', 'Subcontractor and consultant present');
     add(2,  'Weekly progress meeting with client', 'meeting', '2:00 pm', 'Review progress report and budget');
     add(3,  'Change Order #006 approval deadline', 'deadline', '5:00 pm', 'Client sign-off needed');
-    add(5,  'Plumbing subcontractor coordination', 'meeting', '9:00 am', 'Pipe routing and sleeves');
-    add(6,  'Structural inspection: Level 2 columns', 'inspection', '10:30 am', 'Consultant site visit');
-    add(8,  'Progress payment submission', 'deadline', '4:00 pm', 'Attach accomplishment report');
-    add(10, 'Masonry wall works start', 'milestone', '7:00 am', 'Level 1 to 2');
-    add(12, 'Window frames delivery', 'delivery', '9:00 am', 'Storage area B');
-    add(14, 'RFI #017 response due: stair railing', 'deadline', '5:00 pm');
-    add(16, 'Client site walk-through', 'meeting', '3:00 pm', 'Bring punch list');
-    add(21, 'Roofing works milestone', 'milestone', '8:00 am');
-    add(28, 'Pre-handover inspection', 'inspection', '9:00 am', 'Client, consultant and general contractor');
     // events the users composed (saved in this browser). Text is escaped here because other pages insert it as HTML.
     userEvents().forEach(function (u) {
       list.push({ id: u.id, mine: true, d: u.d, type: u.type, t24: u.t24, time: fmt12(u.t24), title: esc(u.title), note: esc(u.note),

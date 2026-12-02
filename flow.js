@@ -28,10 +28,6 @@
     return [
       it('rfi-017', 'rfi', 'RFI #017: Stair railing height at mezzanine', 'Please confirm the railing height. The plan says 1.0 m, the code note says 1.1 m.',
         ['stair-plan.pdf', 'mezzanine.jpg'], ['sub', 'gc'], [{ by: 'sub', act: 'sent', to: 'gc', ts: ago(300) }]),
-      it('rfi-012', 'rfi', 'RFI #012: Sleeve size for drain pipe', 'Is a 100 mm sleeve acceptable for the drain pipe at Level 2?',
-        ['fire-sleeve-detail.pdf', 'sleeve-photo.jpg'], ['sub'], [
-          { by: 'sub', act: 'sent', to: 'gc', ts: ago(4000) },
-          { by: 'gc', act: 'approved', to: 'sub', note: 'Yes, 100 mm is fine. Seal with a fire-rated sleeve.', ts: ago(3800) }], true),
       it('co-003', 'co', 'CO #003: Additional drainage at Level 1', 'Water pools near the loading bay after heavy rain. Cost +₱275,000, time +4 days.',
         ['drainage-plan.pdf', 'quotation.xlsx'], ['gc', 'client'], [{ by: 'gc', act: 'sent', to: 'client', note: 'Priced and ready for your review.', ts: ago(5000) }]),
       it('issue-003', 'issue', 'Issue #003: Scaffold missing toe boards', 'Toe boards are missing on two scaffold bays along the east wall (Level 3).',
@@ -45,6 +41,7 @@
   try { items = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
   if (!Array.isArray(items) || !items.length) items = seed();
   seed().forEach(function (d) { if (!items.some(function (i) { return i.id === d.id; })) items.push(d); }); // adds new demo items to saved data
+  items = items.filter(function (i) { return i.id !== 'rfi-012'; }); // old example removed (also from saved data)
   function save() { try { localStorage.setItem(KEY, JSON.stringify(items)); } catch (e) {} }
   function get(id) { for (var i = 0; i < items.length; i++) if (items[i].id === id) return items[i]; return null; }
   function me() { var v = null; try { v = localStorage.getItem(ME); } catch (e) {} return v && who(v).id === v ? v : 'gc'; }

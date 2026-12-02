@@ -75,8 +75,8 @@
             </div>
             <div class="report-stats">
               <div class="report-stat" style="--c:#d64545"><small>Open</small><b>1</b><em>Needs action</em></div>
-              <div class="report-stat" style="--c:#c9820a"><small>In progress</small><b>1</b><em>Being fixed</em></div>
-              <div class="report-stat" style="--c:#2e8b57"><small>Resolved</small><b>1</b><em>This month</em></div>
+              <div class="report-stat" style="--c:#c9820a"><small>In progress</small><b>0</b><em>Being fixed</em></div>
+              <div class="report-stat" style="--c:#2e8b57"><small>Resolved</small><b>0</b><em>This month</em></div>
               <div class="report-stat" style="--c:#d64545"><small>Overdue</small><b>1</b><em>Past due date</em></div>
             </div>
           </section>
@@ -87,10 +87,10 @@
             <p class="card__text">Tap an issue to see details, photos and activity.</p>
 
             <div class="report-filters" role="radiogroup" aria-label="Filter issues">
-              <label class="report-filter"><input type="radio" name="if" id="f-all" checked>All <i>3</i></label>
+              <label class="report-filter"><input type="radio" name="if" id="f-all" checked>All <i>1</i></label>
               <label class="report-filter"><input type="radio" name="if" id="f-open">Open <i>1</i></label>
-              <label class="report-filter"><input type="radio" name="if" id="f-prog">In progress <i>1</i></label>
-              <label class="report-filter"><input type="radio" name="if" id="f-done">Resolved <i>1</i></label>
+              <label class="report-filter"><input type="radio" name="if" id="f-prog">In progress <i>0</i></label>
+              <label class="report-filter"><input type="radio" name="if" id="f-done">Resolved <i>0</i></label>
             </div>
 
             <ul data-flow-list="issue" hidden></ul>
@@ -122,33 +122,6 @@
                 </details>
               </li>
 
-              <!-- Example 2: fully filled in -->
-              <li class="report-item" data-s="prog" style="--c:#c9820a;--i:3">
-                <details>
-                  <summary>
-                    <span><span class="report-item__id">#002 · Design · Medium</span><b>Water pooling at Level 1</b><small>Loading area · Engr. Dela Cruz</small></span>
-                    <span class="report-item__right"><span class="report-pill" style="--p:#0088ff">In progress</span><small>Due Dec 8</small></span>
-                    <svg class="report-item__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-                  </summary>
-                  <div class="report-item__body">
-                    <p>Rain water does not drain near the loading bay. Extra drainage was proposed to the client.</p>
-                    <div class="report-files"><a href="order.html">Change Order #003</a></div>
-                  </div>
-                </details>
-              </li>
-
-              <li class="report-item" data-s="done" style="--c:#2e8b57;--i:5">
-                <details>
-                  <summary>
-                    <span><span class="report-item__id">#001 · Coordination · Medium</span><b>Pipe sleeve in the wrong spot</b><small>Level 3 · Santos Plumbing</small></span>
-                    <span class="report-item__right"><span class="report-pill">Resolved</span><small>Nov 24</small></span>
-                    <svg class="report-item__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-                  </summary>
-                  <div class="report-item__body">
-                    <p>Sleeve moved 150 mm to clear the beam before the pour.</p>
-                  </div>
-                </details>
-              </li>
 
               </ul>
           </section>
@@ -160,7 +133,7 @@
             <ul class="report-bars">
               <li style="--c:#d64545;--w:100%"><span>Safety</span><b>1</b></li>
               <li style="--c:#c9820a;--w:0%"><span>Quality</span><b>0</b></li>
-              <li style="--c:#1f7a8c;--w:100%"><span>Design</span><b>1</b></li>
+              <li style="--c:#1f7a8c;--w:0%"><span>Design</span><b>0</b></li>
               <li style="--c:#0088ff;--w:0%"><span>Delivery</span><b>0</b></li>
               <li style="--c:#2e8b57;--w:0%"><span>Coordination</span><b>0</b></li>
             </ul>

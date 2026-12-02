@@ -7,20 +7,6 @@
 :root { --logo-deep: #1f5f8b; --link: rgb(31, 98, 125); }
 :root[data-theme="dark"] { --logo-deep: #5aa9ff; --link: #8fb8ff; }
 
-/* ==========  BACKGROUND GLOW  ==========
-   HTML: <div class="bud-bg">  (same name as the Budget page, so the glow stays when you switch pages) */
-.bud-bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
-.bud-bg span { position: absolute; border-radius: 50%; filter: blur(60px); }
-.bud-bg .a {
-  width: 46vmax; height: 46vmax; left: -14vmax; top: -18vmax;
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--light-blue) 85%, transparent), transparent 72%);
-}
-.bud-bg .b {
-  width: 40vmax; height: 40vmax; right: -14vmax; bottom: -20vmax;
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--logo-deep) 40%, transparent), transparent 72%);
-}
-.app { z-index: 1; }
-
 /* ==========  PAGE LAYOUT  ==========
    HTML: <div class="report">  holds all the cards */
 .dashboard > .report { grid-column: 1 / -1; }
