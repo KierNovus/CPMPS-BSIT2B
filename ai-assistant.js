@@ -595,7 +595,7 @@
     toggle(a);
   }, true);
 
-  window.CPMS_AI = { open: open, close: close, toggle: toggle, ask: ask, _t: { parseWhen: parseWhen, cleanTitle: cleanTitle } };
+  window.CPMS_AI = { open: open, close: close, toggle: toggle, ask: ask };
 
   // Opened straight on ai.html: show the assistant right away
   if (/(^|\/)ai\.html$/.test(location.pathname)) setTimeout(function () { open(null); }, 250);

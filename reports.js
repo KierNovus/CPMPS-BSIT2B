@@ -8,7 +8,7 @@
   function put(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 
   // Demo progress for each payment milestone (percent of the work finished)
-  var PROG = [100, 100, 65, 0, 0, 0];
+  var PROG = [100, 65];
   var work = Math.round(d.milestones.reduce(function (s, m, i) { return s + m.pct * PROG[i] / 100; }, 0));
   var time = Math.round((d.duration - d.daysLeft) / d.duration * 100);
   var CHECKS = ['As-built drawings submitted', 'Punch list cleared', 'Warranties and manuals handed to the client'];
@@ -41,7 +41,7 @@
   if ($('pgWork')) {
     $('pgWork').textContent = work + '%'; $('pgTime').textContent = time + '%'; $('pgLeft').textContent = d.daysLeft + ' days';
     $('pgNote').textContent = work >= time ? 'Work is ' + (work - time) + ' points ahead of the time used.' : 'Work is ' + (time - work) + ' points behind the time used.';
-    $('pgPhases').innerHTML = [1, 2, 3].map(function (i) {
+    $('pgPhases').innerHTML = [0, 1].map(function (i) {
       var p = PROG[i], c = p === 100 ? '#2e8b57' : p > 0 ? '#c9820a' : '#8e8e93';
       return '<li style="--c:' + c + '"><span><b>' + d.milestones[i].title + '</b><small>' + (p === 100 ? 'Finished' : p > 0 ? 'In progress' : 'Not started') + '</small></span><b>' + p + '%</b><i class="rep-bar" style="--w:' + p + '%"></i></li>';
     }).join('');

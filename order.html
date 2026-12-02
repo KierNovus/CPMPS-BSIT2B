@@ -100,7 +100,7 @@
               <div class="order-cost__row"><span>Time impact</span><span>+4 days</span></div>
             </div>
 
-            <div class="btn-row"><a class="btn" href="budget.html">Open Budget</a><a class="btn" href="report.html">Issue #002</a></div>
+            <div class="btn-row"><a class="btn" href="budget.html">Open Budget</a><a class="btn" href="report.html">Open Issues</a></div>
           </section>
 
           <!-- Change order log -->
@@ -124,37 +124,12 @@
                       <div><small>Cost</small><b>+₱275,000</b></div>
                       <div><small>Time</small><b>+4 days</b></div>
                       <div><small>Requested</small><b>Nov 26, 2026</b></div>
-                      <div><small>Linked</small><b>Issue #002</b></div>
+                      <div><small>Linked</small><b>None</b></div>
                     </div>
                   </div>
                 </details>
               </li>
 
-              <li class="order-item" style="--c:#2e8b57;--i:4">
-                <details>
-                  <summary>
-                    <span><span class="order-item__id">#002 · Design change</span><b>Opening for mezzanine stair</b><small>Approved Sep 22, 2026</small></span>
-                    <span class="order-item__right"><span class="order-item__amount">+₱350,000</span><span class="order-pill">Approved</span></span>
-                    <svg class="order-item__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-                  </summary>
-                  <div class="order-item__body">
-                    <p>New slab opening with added beams for the mezzanine stair. Time +4 days.</p>
-                  </div>
-                </details>
-              </li>
-
-              <li class="order-item" style="--c:#2e8b57;--i:6">
-                <details>
-                  <summary>
-                    <span><span class="order-item__id">#001 · Client request</span><b>Added loading bay canopy</b><small>Approved Jul 24, 2026</small></span>
-                    <span class="order-item__right"><span class="order-item__amount">+₱250,000</span><span class="order-pill">Approved</span></span>
-                    <svg class="order-item__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-                  </summary>
-                  <div class="order-item__body">
-                    <p>Steel canopy over the loading bay for rain cover. Time +5 days.</p>
-                  </div>
-                </details>
-              </li>
             </ul>
           </section>
 
@@ -239,7 +214,7 @@
   <script src="flow.js"></script>
   <script>
     (function () {
-      var F = window.CPMS_FLOW, pill = document.querySelector('.order-approval .order-pill'), row = document.querySelector('.order-item .order-pill');
+      var F = window.CPMS_FLOW, row = document.querySelector('.order-item .order-pill');
       function sync() {
         var it = F.get('co-003'); if (!it) return;
         var due = document.querySelector('.order-approval .order-head .order-pill');
