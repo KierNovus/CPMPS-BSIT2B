@@ -434,7 +434,7 @@ a { color: inherit; text-decoration: none; }
       are NOT part of it, so they stay still when you navigate. */
 @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 /* The content box fades up as one block. */
-.dashboard { animation: rise 0.8s var(--ease-out) 0.12s both; } /* starts just after the title, so the title leads */
+/* (the page no longer fades as one block: every block inside it animates on its own, see "Page blocks" at the end of this file) */
 
 /* The page name (title) is the only text with a "step in": its letters come in one by one.
    nav.js splits the title into letters. Until then it stays hidden (and shows by itself after
@@ -590,3 +590,88 @@ a, button, .glass-btn, .btn, .tab, .side-item, .card--link { touch-action: manip
 .sidebar__brand b { font-size: 20px; line-height: 22px; font-weight: 800; letter-spacing: 2px; color: var(--text-title); }
 .sidebar__brand small { font-size: 8.5px; line-height: 10px; font-weight: 600; letter-spacing: 1.3px; color: var(--text-secondary); white-space: nowrap; }
 @media (min-width: 1024px) { .sidebar__brand { margin: 0 0 48px 12px; } }
+
+
+/* =====================================================
+   Soft background glow (same as the sign-in page). Add
+   <div class="bud-bg" aria-hidden="true"><span class="a"></span><span class="b"></span></div>
+   right after <body> on any page. nav.js swaps it on page change.
+   ===================================================== */
+.bud-bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.bud-bg span { position: absolute; border-radius: 50%; filter: blur(60px); }
+.bud-bg .a {
+  width: 46vmax; height: 46vmax; left: -14vmax; top: -18vmax;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--light-blue) 85%, transparent), transparent 72%);
+}
+.bud-bg .b {
+  width: 40vmax; height: 40vmax; right: -14vmax; bottom: -20vmax;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--logo-deep) 40%, transparent), transparent 72%);
+}
+.app { z-index: 1; }
+
+/* =====================================================
+   Quick buttons (Camera / AI / Chat) tuck away and come back, on EVERY page.
+   nav.js adds the small handle button. Tablet and desktop: they slide down.
+   Phones: they sit in a row, so they slide off the right edge.
+   ===================================================== */
+.floating { --peek: 14px; transition: transform .55s var(--ease-spring); }
+.floating.is-tucked { transform: translateY(calc(100% - var(--peek))); }
+.floating__stack { transition: opacity .35s ease; }
+.floating.is-tucked .floating__stack { opacity: .7; }
+.fab-toggle {
+  position: absolute; left: 50%; bottom: calc(100% + 6px); margin-left: -22px;
+  display: grid; place-items: center; width: 44px; height: 26px; padding: 0;
+  border: 0; border-radius: 1000px; color: var(--text);
+  background: var(--glass-strong); box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  pointer-events: auto;
+}
+.fab-toggle svg {
+  width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2;
+  stroke-linecap: round; stroke-linejoin: round;
+  transition: transform .55s var(--ease-spring);
+}
+.floating.is-tucked .fab-toggle svg { transform: rotate(180deg); }
+@media (max-width: 767px) {
+  .floating { --peek: 16px; }
+  .floating.is-tucked { transform: translateX(calc(100% + var(--gutter) - var(--peek))); }
+  .fab-toggle {
+    left: auto; bottom: auto; top: 3px; right: calc(100% + 6px); margin: 0;
+    width: 26px; height: 44px;
+  }
+  .fab-toggle svg { transform: rotate(-90deg); }
+  .floating.is-tucked .fab-toggle svg { transform: rotate(90deg); }
+}
+
+
+/* =====================================================
+   Page blocks: every block of a page (the summary line, each card, each box)
+   animates IN on its own, one after another, the same way on every page.
+   Leaving a page, nav.js plays the same movement in reverse (up and fade out).
+   Wrapper divs (.sched, .bud, .order, .rep, .punch, .report, .rfi, .notes, .msgs) are skipped: their children are the blocks.
+   ===================================================== */
+@keyframes ptIn {
+  from { opacity: 0; transform: translateY(22px) scale(.985); }
+  to   { opacity: 1; transform: none; }
+}
+.dashboard > :not(dialog, [popover], [hidden], .toast, .sched, .bud, .order, .rep, .punch, .report, .rfi, .notes, .msgs),
+:is(.sched, .bud, .order, .rep, .punch, .report, .rfi, .notes, .msgs) > :not(dialog, [popover], [hidden], .toast) {
+  animation: ptIn .6s var(--ease-out) backwards;     /* "backwards": hover effects still work afterwards */
+  animation-delay: calc(var(--pt, 0) * 75ms + 60ms);
+}
+/* order of appearance */
+.dashboard > :nth-child(2) { --pt: 1; }
+.dashboard > :nth-child(3) { --pt: 2; }
+.dashboard > :nth-child(4) { --pt: 3; }
+.dashboard > :nth-child(5) { --pt: 4; }
+.dashboard > :nth-child(6) { --pt: 5; }
+.dashboard > :nth-child(7) { --pt: 6; }
+.dashboard > :nth-child(8) { --pt: 7; }
+:is(.sched, .bud, .order, .rep, .punch, .report, .rfi, .notes, .msgs) > :nth-child(1) { --pt: 1; }
+:is(.sched, .bud, .order, .rep, .punch, .report, .rfi, .notes, .msgs) > :nth-child(2) { --pt: 2; }
+:is(.sched, .bud, .order, .rep, .punch, .report, .rfi, .notes, .msgs) > :nth-child(3) { --pt: 3; }
+:is(.sched, .bud, .order, .rep, .punch, .report, .rfi, .notes, .msgs) > :nth-child(4) { --pt: 4; }
+:is(.sched, .bud, .order, .rep, .punch, .report, .rfi, .notes, .msgs) > :nth-child(5) { --pt: 5; }
+:is(.sched, .bud, .order, .rep, .punch, .report, .rfi, .notes, .msgs) > :nth-child(6) { --pt: 6; }
+:is(.sched, .bud, .order, .rep, .punch, .report, .rfi, .notes, .msgs) > :nth-child(7) { --pt: 7; }
+:is(.sched, .bud, .order, .rep, .punch, .report, .rfi, .notes, .msgs) > :nth-child(8) { --pt: 8; }

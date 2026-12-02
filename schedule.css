@@ -163,41 +163,6 @@
 .dlist span small { color: var(--text-secondary); font-size: 12px; }
 .due .btn-row { margin-top: 18px; }
 
-/* ---------- Quick buttons: tuck down / bring back up ---------- */
-.floating {
-  --peek: 14px;
-  transition: transform .55s var(--ease-spring);
-}
-.floating.is-tucked { transform: translateY(calc(100% - var(--peek))); }
-.floating__stack { transition: opacity .35s ease; }
-.floating.is-tucked .floating__stack { opacity: .7; }
-.fab-toggle {
-  position: absolute; left: 50%; bottom: calc(100% + 6px); margin-left: -22px;
-  display: grid; place-items: center; width: 44px; height: 26px; padding: 0;
-  border: 0; border-radius: 1000px; color: var(--text);
-  background: var(--glass-strong); box-shadow: var(--glass-shadow);
-  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
-  pointer-events: auto;
-}
-.fab-toggle svg {
-  width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2;
-  stroke-linecap: round; stroke-linejoin: round;
-  transition: transform .55s var(--ease-spring);
-}
-.floating.is-tucked .fab-toggle svg { transform: rotate(180deg); }
-/* Phones: the three buttons sit in a horizontal row, so they tuck sideways (off the right edge)
-   and the handle sits on the left of the row with a left/right arrow. */
-@media (max-width: 767px) {
-  .floating { --peek: 16px; }
-  .floating.is-tucked { transform: translateX(calc(100% + var(--gutter) - var(--peek))); }
-  .fab-toggle {
-    left: auto; bottom: auto; top: 3px; right: calc(100% + 6px); margin: 0;
-    width: 26px; height: 44px;
-  }
-  .fab-toggle svg { transform: rotate(-90deg); }               /* points right: slide away */
-  .floating.is-tucked .fab-toggle svg { transform: rotate(90deg); } /* points left: slide back */
-}
-
 /* ---------- Phones ---------- */
 @media (max-width: 640px) {
   .sched .glass { padding: 16px; border-radius: 24px; }

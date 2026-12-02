@@ -1,3 +1,22 @@
+// Page blocks (shared): the pieces of a page that animate in and out one by one.
+// Direct children of <main class="dashboard">; wrapper divs hand over their own children instead.
+// Dialogs, popovers, hidden and toast elements never animate.
+(function () {
+  var NAV = (window.CPMS_NAV = window.CPMS_NAV || {});
+  var WRAP = '.sched,.bud,.order,.rep,.punch,.report,.rfi,.notes,.msgs';
+  var SKIP = 'dialog,[popover],[hidden],.toast';
+  NAV.pageBlocks = function () {
+    var main = document.querySelector('main.dashboard'), out = [];
+    if (!main) return out;
+    [].forEach.call(main.children, function (c) {
+      if (c.matches(SKIP)) return;
+      if (c.matches(WRAP)) { [].forEach.call(c.children, function (k) { if (!k.matches(SKIP)) out.push(k); }); }
+      else out.push(c);
+    });
+    return out.filter(function (el) { return el.getClientRects().length > 0; });
+  };
+})();
+
 // Opens/closes the sidebar drawer on phones.
 (function () {
   var body = document.body;
@@ -137,22 +156,13 @@
   // one is shortened by its delay, so every block finishes together with the colour.
   function enterPage() {
     if (RM || !document.body.animate) return;
-    var blocks = [].slice.call(document.querySelectorAll('.workspace main'));
-    if (!blocks.length) blocks = [].slice.call(document.querySelectorAll('.workspace'));
     if (window.CPMS_NAV && window.CPMS_NAV.stepTitle) window.CPMS_NAV.stepTitle();
-    var maxDelay = Math.min(STAGGER * (blocks.length - 1), DURATION * 0.3);
-    var step = blocks.length > 1 ? maxDelay / (blocks.length - 1) : 0;
-    blocks.forEach(function (el, i) {
-      var delay = step * i;
+    ((window.CPMS_NAV && window.CPMS_NAV.pageBlocks) ? window.CPMS_NAV.pageBlocks() : []).forEach(function (el, i) {
+      el.getAnimations().forEach(function (a) { a.cancel(); });
       el.animate([
-        { opacity: 0, transform: 'translateY(16px)' },
+        { opacity: 0, transform: 'translateY(22px) scale(.985)' },
         { opacity: 1, transform: 'none' }
-      ], {
-        duration: DURATION - delay,
-        delay: delay,
-        easing: 'cubic-bezier(.22,1,.36,1)',
-        fill: 'backwards'
-      });
+      ], { duration: 600, delay: 60 + i * 75, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' });
     });
   }
 
@@ -397,9 +407,24 @@
     go(location.href, false);
   });
 
+  // Leaving the page: every block moves up and fades out, one after another (the next page is loading meanwhile)
+  var RMO = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function animateOut() {
+    var list = NAV.pageBlocks ? NAV.pageBlocks() : [];
+    if (RMO || !list.length || !list[0].animate) return Promise.resolve();
+    var step = Math.min(40, 200 / Math.max(list.length - 1, 1));
+    return Promise.all(list.map(function (el, i) {
+      return el.animate([
+        { opacity: 1, transform: 'none' },
+        { opacity: 0, transform: 'translateY(-14px) scale(.985)' }
+      ], { duration: 240, delay: i * step, easing: 'cubic-bezier(.4,0,1,1)', fill: 'forwards' }).finished.catch(function () {});
+    }));
+  }
+
   function go(url, push) {
-    var token = ++busy;
-    load(url).then(function (html) {
+    var token = ++busy, outP = animateOut();
+    Promise.all([load(url), outP]).then(function (r) {
+      var html = r[0];
       if (token !== busy) return;
       var doc = new DOMParser().parseFromString(html, 'text/html');
       if (!doc.querySelector('.app') || !doc.querySelector('main.dashboard')) throw new Error('no app');
@@ -471,16 +496,9 @@
       mirrorCurrent(bar, nBar);
     }
 
-    // floating buttons: stay put. Only the little hide/show handle and the highlighted one change.
+    // floating buttons: stay put (the hide/show handle too). Only the highlighted one changes.
     var fl = document.querySelector('.floating'), nFl = doc.querySelector('.floating');
-    if (fl && nFl) {
-      var oldT = fl.querySelector('#fabToggle'); if (oldT) fl.removeChild(oldT);
-      var nT = nFl.querySelector('#fabToggle');
-      var stack = fl.querySelector('.floating__stack'), nStack = nFl.querySelector('.floating__stack');
-      if (nT) fl.insertBefore(document.importNode(nT, true), fl.firstChild); else fl.classList.remove('is-tucked');
-      if (stack && nStack) { if (nStack.id) stack.id = nStack.id; else stack.removeAttribute('id'); }
-      mirrorCurrent(fl, nFl);
-    }
+    if (fl && nFl) mirrorCurrent(fl, nFl);
 
     // the page itself
     var oldMain = document.querySelector('main.dashboard');
@@ -677,6 +695,7 @@
     '.setp__acts{display:flex;flex-wrap:wrap;gap:8px}',
     '.setp__out{margin-left:auto;color:#d64545;border-color:color-mix(in srgb,#d64545 40%,var(--border-color))}',
     '.setp__out.is-armed{background:#d64545;border-color:#d64545;color:#fff}',
+    '.setp__out,.setp__out:hover,.setp__out:active{transform:none!important}',
     '@media (hover:hover){.setp__out:hover{background:#d64545;border-color:#d64545;color:#fff}}',
     '@keyframes setUp{from{opacity:0;transform:translateY(60px)}to{opacity:1;transform:none}}',
     '@keyframes setDown{from{opacity:1;transform:none}to{opacity:0;transform:translateY(70px)}}',
@@ -776,11 +795,6 @@
   box.addEventListener('click', function (e) {
     if (e.target.closest('#stX')) { close(); return; }
     var out = e.target.closest('#stOut'); if (!out) return;
-    if (!armed) { // tap twice to log out
-      armed = true; out.textContent = 'Tap again to log out'; out.classList.add('is-armed');
-      armTimer = setTimeout(function () { armed = false; out.textContent = 'Log out'; out.classList.remove('is-armed'); }, 4000);
-      return;
-    }
     try { localStorage.removeItem(SESSION); } catch (err) {}
     location.href = 'signin.html'; // full page load: sign-in is outside the page-change system
   });
@@ -806,4 +820,32 @@
   window.CPMS_SETTINGS = { open: open, close: close };
   // Opened straight on setting.html: show the panel under the gear right away
   if (/(^|\/)setting\.html$/.test(location.pathname)) setTimeout(function () { open(document.querySelector(LINK)); }, 250);
+})();
+
+// Quick buttons (Camera / AI / Chat): a small handle tucks them away and brings them back, on every page.
+// The handle is added here, so no page needs its own copy. The choice is remembered across pages.
+(function () {
+  var f = document.querySelector('.floating');
+  if (!f) return;
+  var stack = f.querySelector('.floating__stack');
+  if (stack && !stack.id) stack.id = 'fabs';
+  var b = document.getElementById('fabToggle');
+  if (!b) {
+    b = document.createElement('button');
+    b.type = 'button'; b.id = 'fabToggle'; b.className = 'fab-toggle';
+    b.setAttribute('aria-controls', 'fabs');
+    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>';
+    f.insertBefore(b, f.firstChild);
+  }
+  function set(tucked) {
+    f.classList.toggle('is-tucked', tucked);
+    b.setAttribute('aria-expanded', String(!tucked));
+    b.setAttribute('aria-label', tucked ? 'Show quick buttons' : 'Hide quick buttons');
+    try { localStorage.setItem('cpms-fab', tucked ? '1' : '0'); } catch (e) {}
+  }
+  var saved = false;
+  try { saved = localStorage.getItem('cpms-fab') === '1'; } catch (e) {}
+  set(saved);
+  if (saved) { f.style.transition = 'none'; void f.offsetWidth; f.style.transition = ''; } // no slide on page load
+  b.addEventListener('click', function () { set(!f.classList.contains('is-tucked')); });
 })();

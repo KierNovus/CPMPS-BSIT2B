@@ -52,20 +52,4 @@
       '<span><b>' + h.title + '</b><small>' + B.date(h.d) + ' \u00B7 ' + h.route + '</small></span>' +
       '<span class="right"><span class="amt">' + B.peso(h.amount) + '</span></span></li>';
   }).join('');
-
-  // ---------- Quick buttons (Camera / AI / Chat): tuck away and bring back (same as Calendar) ----------
-  (function () {
-    var f = document.querySelector('.floating'), b = $('fabToggle');
-    if (!f || !b) return;
-    function set(tucked) {
-      f.classList.toggle('is-tucked', tucked);
-      b.setAttribute('aria-expanded', String(!tucked));
-      b.setAttribute('aria-label', tucked ? 'Show quick buttons' : 'Hide quick buttons');
-      try { localStorage.setItem('cpms-fab', tucked ? '1' : '0'); } catch (e) {}
-    }
-    var saved = false;
-    try { saved = localStorage.getItem('cpms-fab') === '1'; } catch (e) {}
-    if (saved) { f.style.transition = 'none'; set(true); void f.offsetWidth; f.style.transition = ''; } // no slide on page load
-    b.addEventListener('click', function () { set(!f.classList.contains('is-tucked')); });
-  })();
 })();
