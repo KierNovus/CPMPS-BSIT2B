@@ -134,7 +134,6 @@ a { color: inherit; text-decoration: none; }
 }
 .menu-open .scrim { opacity: 1; pointer-events: auto; }
 
-.sidebar__account { margin: 0 0 32px 8px; }
 .sidebar__nav { display: flex; flex-direction: column; gap: 6px; }
 
 .side-item {
@@ -216,8 +215,6 @@ a { color: inherit; text-decoration: none; }
 .card--budget .card__heading { color: var(--on-accent); }
 .card--budget .card__text { color: var(--on-accent-secondary); }
 .card--calendar { min-height: 216px; }
-.card--link { transition: transform 0.15s ease, box-shadow 0.15s ease; }
-.card--link:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06); }
 
 /* Buttons inside cards */
 .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
@@ -231,17 +228,6 @@ a { color: inherit; text-decoration: none; }
   cursor: pointer;
 }
 .btn--primary { background: var(--accent-blue); border-color: var(--accent-blue); color: #fff; }
-
-.link-list { display: flex; flex-direction: column; margin-top: 12px; }
-.link-list a {
-  padding: 12px 0;
-  color: var(--accent-blue);
-  border-bottom: 1px solid var(--border-color);
-}
-.link-list a:last-child { border-bottom: 0; }
-
-.mode-group { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
-.radio-row { display: flex; align-items: center; gap: 8px; cursor: pointer; }
 
 .photo-grid {
   display: grid;
@@ -364,8 +350,7 @@ a { color: inherit; text-decoration: none; }
     padding-top: calc(32px + env(safe-area-inset-top, 0px));
     z-index: 5;
   }
-  .sidebar__account { margin: 0 0 48px 12px; }
-}
+  }
 
 /* Desktop: keep content readable */
 @media (min-width: 1100px) {
@@ -397,8 +382,7 @@ a { color: inherit; text-decoration: none; }
     transition: opacity 0.15s ease;
     z-index: 60;
   }
-  .sidebar__account::after { right: auto; left: 0; }
-  .floating .glass-btn::after {
+    .floating .glass-btn::after {
     top: auto; bottom: calc(100% + 8px); right: 0;
   }
   .glass-btn:hover { z-index: 60; }
@@ -432,10 +416,6 @@ a { color: inherit; text-decoration: none; }
 /* 1. Page opens: only the page itself (title + the content box) fades up, as one block.
       Sidebar, tab bar, Settings/Notifications buttons and the floating Camera/AI/Chat buttons
       are NOT part of it, so they stay still when you navigate. */
-@keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
-/* The content box fades up as one block. */
-/* (the page no longer fades as one block: every block inside it animates on its own, see "Page blocks" at the end of this file) */
-
 /* The page name (title) is the only text with a "step in": its letters come in one by one.
    nav.js splits the title into letters. Until then it stays hidden (and shows by itself after
    a moment if the script ever fails). */
@@ -484,12 +464,6 @@ a { color: inherit; text-decoration: none; }
 }
 .card--budget .card__arrow { background: rgba(255, 255, 255, 0.9); color: #000; box-shadow: none; }
 .card__arrow svg { width: 16px; height: 16px; }
-@media (hover: hover) {
-  .card--link:hover { transform: translateY(-4px); box-shadow: var(--lift-shadow); }
-  .card--link:hover .card__arrow { transform: rotate(45deg); background: var(--accent-deep); color: #fff; }
-  .card--budget.card--link:hover .card__arrow { background: #fff; color: #000; }
-}
-.card--link:active { transform: scale(0.985); }
 
 /* Arrow is the only link on the Home cards: it reacts on its own hover/press */
 a.card__arrow { text-decoration: none; }
@@ -519,10 +493,6 @@ a.card__arrow:active { transform: scale(0.92); }
 .tab .icon-slot { transition: transform 0.35s var(--ease-spring); }
 .tab--selected .icon-slot { transform: translateY(-1px) scale(1.08); }
 .tab:active { transform: scale(0.94); }
-
-/* 7. Links in lists slide on hover */
-.link-list a { transition: padding-left 0.3s var(--ease-out), color 0.2s ease; }
-@media (hover: hover) { .link-list a:hover { padding-left: 8px; } }
 
 /* 8. Light/Dark: colours fade instead of snapping */
 .card, .sidebar, .glass-btn, .tab-bar__pill, .side-item, .btn { transition-property: transform, box-shadow, background-color, color, border-color, padding-left; }
@@ -572,7 +542,7 @@ a.card__arrow:active { transform: scale(0.92); }
 .tab--selected .icon-slot { transform: none; }
 
 /* Taps respond at once (no double-tap zoom delay or page panning when tapping buttons and links) */
-a, button, .glass-btn, .btn, .tab, .side-item, .card--link { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+a, button, .glass-btn, .btn, .tab, .side-item { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 
 /* =====================================================
    Website logo at the top of the sidebar (same logo as the sign-in page).
@@ -675,3 +645,51 @@ a, button, .glass-btn, .btn, .tab, .side-item, .card--link { touch-action: manip
 :is(.sched, .bud, .order, .rep, .punch, .report, .rfi, .notes, .msgs) > :nth-child(6) { --pt: 6; }
 :is(.sched, .bud, .order, .rep, .punch, .report, .rfi, .notes, .msgs) > :nth-child(7) { --pt: 7; }
 :is(.sched, .bud, .order, .rep, .punch, .report, .rfi, .notes, .msgs) > :nth-child(8) { --pt: 8; }
+
+
+/* =====================================================
+   Frosted-glass boxes on every page, same look as Budget / Calendar.
+   The white boxes were solid, so they covered the background glow.
+   Now the glow shows through them (File Manager, Gallery, RFIs, Notes,
+   Reports, Camera, Notifications, Settings, AI).
+   ===================================================== */
+.fm,
+.rfi > .card,
+.notes > .card,
+.rep > .card,
+.dashboard > .card:not(.card--budget):not(.card--calendar) {
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(22px) saturate(1.3);
+  backdrop-filter: blur(22px) saturate(1.3);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--glass-shadow), 0 34px 60px -34px color-mix(in srgb, var(--logo-deep) 55%, transparent);
+}
+/* File Manager: the gray panel and white rows become see-through glass too */
+.fm__panel { background: color-mix(in srgb, var(--text) 4%, transparent); }
+.fm-row { background: color-mix(in srgb, var(--surface) 70%, transparent); }
+/* Inner boxes on RFIs / Reports / Notes */
+.rfi__rows li, .rfi__body, .rep-list li, .rep-links a, .rep-stat {
+  background: color-mix(in srgb, var(--text) 4%, transparent);
+}
+
+
+/* =====================================================
+   Background glow on EVERY page, with no HTML needed.
+   Same two soft blue glows as Home / sign-in, drawn by the page itself,
+   so it can never be missing or removed when you switch pages.
+   (Pages that already have their own glow element keep using that one.)
+   ===================================================== */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(circle 23vmax at 9vmax 5vmax, color-mix(in srgb, var(--light-blue) 85%, transparent), transparent 72%),
+    radial-gradient(circle 20vmax at calc(100% - 6vmax) 100%, color-mix(in srgb, var(--logo-deep, #1f5f8b) 40%, transparent), transparent 72%);
+}
+body:has(.bud-bg, .sched-bg, .msgs-bg, .signin-bg)::before { display: none; }
+
+
+/* File Manager fix: filemanager.css loads AFTER this file and was painting the
+   box solid white again. These rules are stronger so the glass wins. */
+body .fm { background: var(--glass) !important; -webkit-backdrop-filter: blur(22px) saturate(1.3); backdrop-filter: blur(22px) saturate(1.3); }
+body .fm__panel { background: color-mix(in srgb, var(--text) 4%, transparent) !important; }
+body .fm-row { background: color-mix(in srgb, var(--surface) 70%, transparent) !important; }

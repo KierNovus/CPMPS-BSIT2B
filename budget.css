@@ -4,19 +4,6 @@
 :root { --logo-deep: #1f5f8b; --link: rgb(31, 98, 125); }
 :root[data-theme="dark"] { --logo-deep: #5aa9ff; --link: #8fb8ff; }
 
-/* ---------- Background glow (static) ---------- */
-.bud-bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
-.bud-bg span { position: absolute; border-radius: 50%; filter: blur(60px); }
-.bud-bg .a {
-  width: 46vmax; height: 46vmax; left: -14vmax; top: -18vmax;
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--light-blue) 85%, transparent), transparent 72%);
-}
-.bud-bg .b {
-  width: 40vmax; height: 40vmax; right: -14vmax; bottom: -20vmax;
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--logo-deep) 40%, transparent), transparent 72%);
-}
-.app { z-index: 1; }
-
 /* ---------- Layout ---------- */
 .dashboard > .bud { grid-column: 1 / -1; }
 .bud { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); min-width: 0; }
@@ -128,14 +115,6 @@
 .pending > span:first-child { min-width: 0; flex: 1; }
 .pending b { display: block; color: var(--text); font-size: 14px; }
 .bchg .btn-row { margin-top: 16px; }
-
-/* ---------- Contract details ---------- */
-.kv { margin: 10px 0 0; }
-.kv div { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px solid var(--border-color); font-size: 14px; }
-.kv div:last-child { border-bottom: 0; }
-.kv dt { flex: none; color: var(--text-secondary); }
-.kv dd { margin: 0; text-align: right; font-weight: 600; overflow-wrap: anywhere; }
-.kvh { margin-top: 18px; }
 
 /* ---------- Sticky top bar with Back button ---------- */
 .home-nav {
