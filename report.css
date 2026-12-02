@@ -1,0 +1,236 @@
+/* report.css  →  styles for report.html (Issues page). Load AFTER placement.css.
+   Each section below is named the same as the HTML comment it styles.
+   Same look as Budget and Calendar. No JavaScript needed:
+   filter chips use hidden radios + :has(), rows open with <details>,
+   and the "Report issue" form opens with the popover attribute. */
+
+:root { --logo-deep: #1f5f8b; --link: rgb(31, 98, 125); }
+:root[data-theme="dark"] { --logo-deep: #5aa9ff; --link: #8fb8ff; }
+
+/* ==========  BACKGROUND GLOW  ==========
+   HTML: <div class="bud-bg">  (same name as the Budget page, so the glow stays when you switch pages) */
+.bud-bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.bud-bg span { position: absolute; border-radius: 50%; filter: blur(60px); }
+.bud-bg .a {
+  width: 46vmax; height: 46vmax; left: -14vmax; top: -18vmax;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--light-blue) 85%, transparent), transparent 72%);
+}
+.bud-bg .b {
+  width: 40vmax; height: 40vmax; right: -14vmax; bottom: -20vmax;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--logo-deep) 40%, transparent), transparent 72%);
+}
+.app { z-index: 1; }
+
+/* ==========  PAGE LAYOUT  ==========
+   HTML: <div class="report">  holds all the cards */
+.dashboard > .report { grid-column: 1 / -1; }
+.report { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); min-width: 0; }
+.report .glass {
+  min-height: 0; padding: 22px; border-radius: 28px;
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(22px) saturate(1.3);
+  backdrop-filter: blur(22px) saturate(1.3);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--glass-shadow), 0 34px 60px -34px color-mix(in srgb, var(--logo-deep) 55%, transparent);
+}
+/* Phones: one column. Laptops: Summary on top, All issues on the left, By category on the right. */
+@media (min-width: 1000px) {
+  .report {
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    grid-template-areas: "summary summary" "issues category";
+    align-items: start;
+  }
+  .report-summary { grid-area: summary; } .report-issues { grid-area: issues; } .report-category { grid-area: category; }
+}
+@media (max-width: 640px) {
+  .report .glass { padding: 16px; border-radius: 24px; }
+}
+
+/* ==========  SMALL TEXT AND HEADER ROW  ==========
+   HTML: .report-eyebrow (small blue label), .report-head (label + button row) */
+.report-eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--link); }
+.report .card__heading { font-size: 19px; line-height: 24px; }
+.report .card__text { margin-top: 6px; font-size: 13.5px; }
+.report-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 12px; }
+.report .btn-row { margin-top: 16px; }
+
+/* ==========  SUMMARY CARD  ==========
+   HTML comment: <!-- Summary -->   classes: .report-summary, .report-stats, .report-stat */
+.report-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+@media (min-width: 640px) { .report-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.report-stat {
+  min-width: 0; padding: 12px 14px; border-radius: 16px;
+  border: 1px solid var(--border-color);
+  background: color-mix(in srgb, var(--text) 4%, var(--surface));
+  box-shadow: inset 0 3px 0 var(--c, transparent);
+}
+.report-stat small { display: block; font-size: 12px; color: var(--text-secondary); }
+.report-stat b {
+  display: block; margin-top: 2px; font-size: clamp(17px, 4.6vw, 22px); line-height: 1.2;
+  font-weight: 700; letter-spacing: -.02em; color: var(--c, var(--text)); overflow-wrap: anywhere;
+}
+.report-stat em { display: block; margin-top: 2px; font-style: normal; font-size: 12px; line-height: 1.3; color: var(--text-secondary); }
+
+/* ==========  ISSUE LIST: FILTER CHIPS  ==========
+   HTML comment: <!-- Issue list -->   classes: .report-filters, .report-filter
+   No JS: a hidden radio sits inside each chip. */
+.report-filters { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.report-filter {
+  position: relative; display: inline-flex; align-items: center; gap: 6px;
+  height: 36px; padding: 0 14px; cursor: pointer;
+  border: 1px solid var(--border-color); border-radius: 999px;
+  background: color-mix(in srgb, var(--text) 4%, var(--surface));
+  font-size: 13px; font-weight: 500;
+  transition: transform .25s var(--ease-spring), background-color .2s ease;
+}
+.report-filter:hover { transform: translateY(-1px); }
+.report-filter:active { transform: scale(.96); }
+.report-filter input { position: absolute; opacity: 0; pointer-events: none; }
+.report-filter i {
+  display: grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px;
+  border-radius: 999px; font-style: normal; font-size: 11px; font-weight: 700;
+  background: color-mix(in srgb, var(--text) 10%, transparent);
+}
+.report-filter:has(input:checked) {
+  border-color: transparent; font-weight: 600; color: var(--on-accent);
+  background: linear-gradient(135deg, var(--light-blue), var(--accent-deep));
+  box-shadow: 0 10px 18px -12px color-mix(in srgb, var(--logo-deep) 75%, transparent);
+}
+.report-filter:has(input:checked) i { background: color-mix(in srgb, var(--on-accent) 18%, transparent); }
+.report-filter:has(input:focus-visible) { outline: 2px solid var(--accent-blue); outline-offset: 2px; }
+
+/* The filter itself: hide rows that do not match the checked chip */
+.report:has(#f-open:checked) .report-item:not([data-s="open"]),
+.report:has(#f-prog:checked) .report-item:not([data-s="prog"]),
+.report:has(#f-done:checked) .report-item:not([data-s="done"]) { display: none; }
+
+/* ==========  ISSUE LIST: ROWS  ==========
+   classes: .report-list, .report-item (each issue), .report-pill (status)
+   Rows open and close with <details>, no JS. */
+@keyframes report-row-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.report-list { display: grid; gap: 10px; margin: 16px 0 0; padding: 0; list-style: none; }
+.report-item {
+  overflow: hidden; border-radius: 16px;
+  border: 1px solid var(--border-color);
+  background: color-mix(in srgb, var(--text) 4%, var(--surface));
+  box-shadow: inset 4px 0 0 var(--c);
+  animation: report-row-in .45s var(--ease-out) backwards;
+  animation-delay: calc(var(--i, 0) * 60ms + 250ms);
+}
+.report-item summary {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 4px 12px;
+  padding: 12px 12px 12px 16px; cursor: pointer; list-style: none;
+  transition: background-color .2s ease;
+}
+.report-item summary::-webkit-details-marker { display: none; }
+@media (hover: hover) { .report-item summary:hover { background: var(--hover); } }
+.report-item .report-item__id { display: block; font-size: 12px; font-weight: 600; color: var(--text-secondary); }
+.report-item summary b { display: block; margin-top: 1px; font-size: 14.5px; line-height: 1.3; }
+.report-item summary small { display: block; margin-top: 2px; font-size: 12px; line-height: 1.35; color: var(--text-secondary); }
+.report-item .report-item__right { display: grid; justify-items: end; gap: 4px; text-align: right; }
+.report-item .report-item__amount { font-size: 14.5px; font-weight: 700; white-space: nowrap; }
+.report-item__chevron {
+  width: 18px; height: 18px; fill: none; stroke: var(--text-secondary); stroke-width: 2;
+  stroke-linecap: round; stroke-linejoin: round; transition: transform .3s var(--ease-spring);
+}
+details[open] .report-item__chevron { transform: rotate(180deg); }
+
+.report-pill {
+  display: inline-block; padding: 2px 10px; border-radius: 999px; white-space: nowrap;
+  font-size: 11.5px; font-weight: 600; color: var(--p, var(--c));
+  background: color-mix(in srgb, var(--p, var(--c)) 14%, transparent);
+}
+
+/* Inside an opened row: .report-item__body, .report-details (info boxes), .report-files (attachments) */
+@keyframes report-open { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+.report-item__body {
+  display: grid; gap: 12px; padding: 12px 16px 16px;
+  border-top: 1px solid var(--border-color);
+  animation: report-open .3s var(--ease-out);
+}
+.report-item__body > p { font-size: 14px; line-height: 1.45; }
+.report-item__body .btn-row { margin: 0; }
+.report-item__body .btn { min-height: 36px; padding: 6px 14px; font-size: 14px; }
+
+.report-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+@media (min-width: 640px) { .report-details { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.report-details div { min-width: 0; padding: 8px 10px; border-radius: 12px; border: 1px solid var(--border-color); background: var(--surface); }
+.report-details small { display: block; font-size: 11.5px; color: var(--text-secondary); }
+.report-details b { display: block; margin-top: 1px; font-size: 13.5px; overflow-wrap: anywhere; }
+
+.report-files { display: flex; flex-wrap: wrap; gap: 6px; }
+.report-files span {
+  padding: 4px 10px; border-radius: 10px; font-size: 12.5px;
+  background: color-mix(in srgb, var(--accent-blue) 14%, transparent); color: var(--accent-blue);
+}
+.report-files a { padding: 4px 10px; border-radius: 10px; font-size: 12.5px; font-weight: 600; color: var(--link); border: 1px solid var(--border-color); }
+
+/* Activity timeline inside an opened issue: .report-timeline */
+.report-timeline { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.report-timeline li { position: relative; padding-left: 20px; font-size: 13px; line-height: 1.4; color: var(--text-secondary); }
+.report-timeline li::before {
+  content: ""; position: absolute; left: 0; top: 5px; width: 9px; height: 9px; border-radius: 50%;
+  background: var(--accent-blue); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-blue) 18%, transparent);
+}
+.report-timeline li:not(:last-child)::after { content: ""; position: absolute; left: 4px; top: 17px; bottom: -9px; width: 1px; background: var(--border-color); }
+.report-timeline b { color: var(--text); font-weight: 600; }
+
+/* ==========  BY CATEGORY CARD  ==========
+   HTML comment: <!-- By category -->   classes: .report-category, .report-bars, .report-tip
+   Each bar is drawn with a gradient: set --w (width) and --c (color) on the <li>. */
+.report-bars { display: grid; gap: 12px; margin: 16px 0 0; padding: 0; list-style: none; }
+.report-bars li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; font-size: 13.5px; }
+.report-bars li b { font-weight: 700; }
+.report-bars li::after {
+  content: ""; grid-column: 1 / -1; height: 8px; border-radius: 999px;
+  background: linear-gradient(90deg, var(--c) var(--w), color-mix(in srgb, var(--text) 7%, var(--surface)) var(--w));
+}
+
+.report-tip {
+  display: flex; gap: 10px; margin-top: 16px; padding: 10px 12px; border-radius: 14px;
+  border: 1px solid var(--border-color); background: color-mix(in srgb, var(--text) 4%, var(--surface));
+  font-size: 13px; line-height: 1.4; color: var(--text-secondary);
+}
+.report-tip b { color: var(--text); }
+
+/* ==========  REPORT ISSUE FORM (pop-up)  ==========
+   HTML comment: <!-- Report issue form -->   classes: .report-form, .report-form__head/__body/__foot, .report-field, .report-field-row
+   Opens with the popover attribute, no JS. */
+.report-form {
+  width: min(540px, calc(100% - 32px)); max-width: none;
+  height: min(580px, calc(100dvh - 48px)); max-height: none;
+  margin: auto; padding: 0; border: 0; border-radius: 28px; overflow: hidden;
+  background: var(--surface); color: var(--text);
+  box-shadow: 0 24px 60px -24px rgba(0, 0, 0, .35), 0 0 0 1px var(--border-color);
+}
+.report-form:popover-open { display: flex; flex-direction: column; animation: report-form-in .45s var(--ease-spring) both; }
+.report-form::backdrop { background: rgba(200, 200, 207, .4); }
+:root[data-theme="dark"] .report-form::backdrop { background: rgba(120, 120, 150, .3); }
+@keyframes report-form-in { from { opacity: 0; transform: translateY(28px) scale(.94); } to { opacity: 1; transform: none; } }
+@keyframes report-form-up { from { transform: translateY(100%); } to { transform: none; } }
+
+.report-form__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex: none; padding: 16px 16px 12px 22px; border-bottom: 1px solid var(--border-color); }
+.report-form .glass-btn::after { display: none; }
+.report-form__body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 4px 22px 16px; }
+.report-form__foot { display: flex; gap: 8px; flex: none; padding: 12px 22px 16px; border-top: 1px solid var(--border-color); }
+
+.report-field { display: grid; gap: 4px; margin-top: 12px; font-size: 13px; color: var(--text-secondary); }
+.report-field input, .report-field select, .report-field textarea {
+  width: 100%; padding: 10px 14px; border: 1px solid var(--border-color); border-radius: 14px;
+  background: var(--bg); color: var(--text); font: inherit; font-size: 16px;
+}
+.report-field input:focus, .report-field select:focus, .report-field textarea:focus {
+  outline: none; border-color: var(--accent-blue);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-blue) 24%, transparent);
+}
+.report-field-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 10px; }
+.report-form .segmented { margin-top: 0; }
+.report-form .segmented span { padding: 7px 14px; font-size: 14px; }
+
+/* Phones: the form is a bottom sheet that slides up */
+@media (max-width: 767px) {
+  .report-form { width: 100%; margin: auto 0 0; border-radius: 28px 28px 0 0; }
+  .report-form:popover-open { animation: report-form-up .42s cubic-bezier(.22, 1, .36, 1) both; }
+  .report-form__foot { padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (max-width: 420px) { .report-field-row { grid-template-columns: minmax(0, 1fr); } }

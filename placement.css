@@ -18,7 +18,7 @@
 
   --glass: rgba(255, 255, 255, 0.72);
   --glass-strong: rgba(255, 255, 255, 0.85);
-  --hover: rgba(173, 216, 230, 0.35);
+  --hover: rgba(0, 0, 0, 0.06);
   --line: rgba(0, 0, 0, 0.18);
   --on-accent: #000000;
   --on-accent-secondary: rgba(0, 0, 0, 0.6);
@@ -44,7 +44,7 @@
   --border-color: rgba(255, 255, 255, 0.14);
   --glass: rgba(30, 30, 70, 0.78);
   --glass-strong: rgba(22, 22, 58, 0.9);
-  --hover: rgba(0, 0, 128, 0.55);
+  --hover: rgba(255, 255, 255, 0.10);
   --line: rgba(255, 255, 255, 0.14);
   --on-accent: #ffffff;
   --on-accent-secondary: rgba(255, 255, 255, 0.75);
@@ -67,7 +67,7 @@ body {
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
-body.menu-open { overflow: hidden; }
+/* (no overflow lock on body: toggling it shifted the page when the menu opened/closed) */
 h1, h2, p { margin: 0; }
 img { max-width: 100%; }
 button { font: inherit; color: inherit; cursor: pointer; }
@@ -114,7 +114,7 @@ a { color: inherit; text-decoration: none; }
   top: 0; bottom: 0; left: 0;
   width: min(var(--sidebar-w), 82vw);
   padding: calc(24px + env(safe-area-inset-top, 0px)) 12px 24px;
-  overflow-y: auto;
+  overflow-y: auto; overscroll-behavior: contain;
   background: var(--surface);
   border-right: 0.5px solid var(--line);
   z-index: 50;
@@ -125,6 +125,7 @@ a { color: inherit; text-decoration: none; }
 .menu-open .sidebar { transform: none; visibility: visible; }
 
 .scrim {
+  touch-action: none;
   position: fixed; inset: 0;
   background: rgba(0, 0, 0, 0.3);
   z-index: 40;
@@ -145,7 +146,8 @@ a { color: inherit; text-decoration: none; }
 .side-item:hover { background: var(--hover); }
 .side-item[aria-current="page"] { background: var(--light-blue); color: var(--on-accent); font-weight: 600; }
 
-.tablet-only { display: none; }
+.tablet-only,
+.glass-btn.tablet-only { display: none; }
 .phone-only { display: grid; }
 
 /* ---------- Top navigation ---------- */
@@ -308,20 +310,12 @@ a { color: inherit; text-decoration: none; }
    Tablet and up (768px+): sidebar always visible, no tab bar
    ===================================================== */
 @media (min-width: 768px) {
-  .phone-only, .tab-bar, .scrim { display: none; }
-  .tablet-only { display: grid; }
+  /* Tablet: no bottom tab bar, but the sidebar stays a burger-menu drawer (same as phones) */
+  .tab-bar { display: none; }
+  .tablet-only,
+  .glass-btn.tablet-only { display: grid; }
 
-  .app { padding-left: var(--sidebar-w); padding-bottom: 40px; }
-
-  .sidebar {
-    width: var(--sidebar-w);
-    transform: none;
-    visibility: visible;
-    transition: none;
-    padding-top: calc(32px + env(safe-area-inset-top, 0px));
-    z-index: 5;
-  }
-  .sidebar__account { margin: 0 0 48px 12px; }
+  .app { padding-bottom: 40px; }
 
   .home-nav { gap: 10px; min-height: 84px; padding: 20px 24px 0; }
   .home-nav__title { font-size: 20px; line-height: 24px; font-weight: 600; letter-spacing: -0.43px; }
@@ -338,6 +332,10 @@ a { color: inherit; text-decoration: none; }
   .dashboard > .card:only-of-type,
   .dashboard > .card:not(.card--budget):not(.card--calendar) { grid-column: 1 / -1; }
 
+  /* Burger sits directly under the Settings button: same size, same right edge.
+     (the dashboard has 100px right padding for the floating buttons, the header only 24px) */
+  .project-summary .glass-btn { width: 50px; height: 50px; margin-right: -76px; }
+
   .project-summary__name { font-size: 17px; }
   .project-summary__type { font-size: 22px; }
 
@@ -347,6 +345,26 @@ a { color: inherit; text-decoration: none; }
   .floating { right: 24px; bottom: calc(28px + env(safe-area-inset-bottom, 0px)); }
   .floating__stack { flex-direction: column; gap: 20px; }
   .floating__item--camera { display: flex; }
+}
+
+/* =====================================================
+   Desktop (1024px+): sidebar always visible, no burger button.
+   Below this width (tablet and phone) the sidebar is the burger drawer.
+   ===================================================== */
+@media (min-width: 1024px) {
+  .phone-only, .scrim { display: none; }
+
+  .app { padding-left: var(--sidebar-w); }
+
+  .sidebar {
+    width: var(--sidebar-w);
+    transform: none;
+    visibility: visible;
+    transition: none;
+    padding-top: calc(32px + env(safe-area-inset-top, 0px));
+    z-index: 5;
+  }
+  .sidebar__account { margin: 0 0 48px 12px; }
 }
 
 /* Desktop: keep content readable */
@@ -411,14 +429,30 @@ a { color: inherit; text-decoration: none; }
   --lift-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.6);
 }
 
-/* 1. Page opens: content fades up, cards one after another */
-@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-.home-nav, .dashboard > * { animation: rise 0.6s var(--ease-out) both; }
-.dashboard > *:nth-child(1) { animation-delay: 0.05s; }
-.dashboard > *:nth-child(2) { animation-delay: 0.12s; }
-.dashboard > *:nth-child(3) { animation-delay: 0.19s; }
-.dashboard > *:nth-child(4) { animation-delay: 0.26s; }
-.dashboard > *:nth-child(5) { animation-delay: 0.33s; }
+/* 1. Page opens: only the page itself (title + the content box) fades up, as one block.
+      Sidebar, tab bar, Settings/Notifications buttons and the floating Camera/AI/Chat buttons
+      are NOT part of it, so they stay still when you navigate. */
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+/* The content box fades up as one block. */
+.dashboard { animation: rise 0.8s var(--ease-out) 0.12s both; } /* starts just after the title, so the title leads */
+
+/* The page name (title) is the only text with a "step in": its letters come in one by one.
+   nav.js splits the title into letters. Until then it stays hidden (and shows by itself after
+   a moment if the script ever fails). */
+@keyframes showTitle { from { opacity: 0; } to { opacity: 1; } }
+@keyframes stepIn {
+  0%   { opacity: 0; transform: translateY(0.5em); filter: blur(6px); }
+  60%  { filter: blur(0); }
+  100% { opacity: 1; transform: none; filter: blur(0); }
+}
+.home-nav__title { animation: showTitle 0.01s linear 0.8s both; }
+.home-nav__title.is-split { animation: none; opacity: 1; }
+.home-nav__title .ch {
+  display: inline-block; white-space: pre;
+  will-change: transform, opacity;
+  animation: stepIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i) * var(--gap, 30ms) + 40ms);
+}
 
 /* 2. Sidebar: sliding accent bar on the current page, soft hover */
 .side-item {
@@ -456,6 +490,14 @@ a { color: inherit; text-decoration: none; }
   .card--budget.card--link:hover .card__arrow { background: #fff; color: #000; }
 }
 .card--link:active { transform: scale(0.985); }
+
+/* Arrow is the only link on the Home cards: it reacts on its own hover/press */
+a.card__arrow { text-decoration: none; }
+@media (hover: hover) {
+  a.card__arrow:hover { transform: rotate(45deg); background: var(--accent-deep); color: #fff; }
+  .card--budget a.card__arrow:hover { background: #fff; color: #000; }
+}
+a.card__arrow:active { transform: scale(0.92); }
 
 /* 4. Round icon buttons: gentle grow + ring on hover, press-in on tap */
 .glass-btn { transition: transform 0.3s var(--ease-spring), box-shadow 0.25s ease, background-color 0.25s ease; }
@@ -508,3 +550,43 @@ a { color: inherit; text-decoration: none; }
 /* Keep hover labels of the top buttons above the cards */
 .home-nav { position: relative; z-index: 10; }
 .project-summary { position: relative; z-index: 9; }
+
+/* =====================================================
+   Sliding pill: no early flash on the new page.
+   The selected item must never paint its own colour, because the page
+   would show it for a split second before nav.js starts the glide.
+   The travelling pill (nav.js) draws the selected colour instead.
+   ===================================================== */
+/* Sidebar pill: desktop only (1024px+), where the sidebar is always visible.
+   On phones and tablets the sidebar is a burger drawer and keeps its normal look. */
+@media (min-width: 1024px) {
+  .side-item[aria-current="page"] { background: transparent; color: inherit; font-weight: inherit; transition: none; }
+  .side-item[aria-current="page"],
+  .side-item[aria-current="page"]:hover { padding-left: 12px; }
+  .side-item[aria-current="page"]::before { transform: scaleY(0); }
+  .navpill-here .side-item[aria-current="page"]::before { transform: scaleY(1); }
+}
+/* Bottom tab bar pill: phones only (the tab bar is hidden from 768px up) */
+.tab--selected { background: transparent; transition: none; }
+.tab--selected .tab__label { color: inherit; }
+.tab--selected .icon-slot { transform: none; }
+
+/* Taps respond at once (no double-tap zoom delay or page panning when tapping buttons and links) */
+a, button, .glass-btn, .btn, .tab, .side-item, .card--link { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+
+/* =====================================================
+   Website logo at the top of the sidebar (same logo as the sign-in page).
+   Not a link, so it has no hover or press effect.
+   ===================================================== */
+:root { --logo-deep: #1f5f8b; --logo-accent: var(--accent-blue); }
+:root[data-theme="dark"] { --logo-deep: #5aa9ff; --logo-accent: #8fb8ff; }
+.lg-fill { fill: var(--logo-deep); }
+.lg-line { stroke: var(--logo-deep); }
+.lg-acc { stroke: var(--logo-accent); }
+.lg-acc-fill { fill: var(--logo-accent); }
+.sidebar__brand { display: flex; align-items: center; gap: 10px; margin: 0 0 32px 8px; cursor: default; user-select: none; -webkit-user-select: none; }
+.sidebar__brand svg { display: block; width: 44px; height: 44px; flex: none; }
+.sidebar__brand span { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.sidebar__brand b { font-size: 20px; line-height: 22px; font-weight: 800; letter-spacing: 2px; color: var(--text-title); }
+.sidebar__brand small { font-size: 8.5px; line-height: 10px; font-weight: 600; letter-spacing: 1.3px; color: var(--text-secondary); white-space: nowrap; }
+@media (min-width: 1024px) { .sidebar__brand { margin: 0 0 48px 12px; } }

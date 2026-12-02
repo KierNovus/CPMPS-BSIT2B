@@ -1,0 +1,139 @@
+/* Summary inside the Home "Budget" card. Loaded after placement.css. */
+.budsum { display: grid; gap: 6px; margin-top: 12px; }
+.budsum__label {
+  font-size: 12px; font-weight: 600;
+  letter-spacing: .06em; text-transform: uppercase;
+  color: var(--on-accent-secondary);
+}
+.budsum__amount {
+  font-size: clamp(26px, 7vw, 32px); line-height: 1.15;
+  font-weight: 700; letter-spacing: -.03em;
+  color: var(--on-accent);
+}
+.budsum__bar {
+  height: 10px; margin-top: 4px; overflow: hidden; border-radius: 999px;
+  background: color-mix(in srgb, var(--on-accent) 16%, transparent);
+}
+.budsum__bar span {
+  display: block; height: 100%; border-radius: inherit;
+  background: color-mix(in srgb, var(--on-accent) 85%, transparent);
+  transform-origin: left;
+  animation: budgrow .9s var(--ease-out) .25s backwards;
+}
+@keyframes budgrow { from { transform: scaleX(0); } }
+.budsum__line { font-size: 13px; line-height: 1.35; color: var(--on-accent-secondary); }
+.budsum__next b { color: var(--on-accent); }
+
+/* Project name button (opens the contract details) */
+.project-summary__open {
+  display: flex; flex-direction: row; align-items: center; gap: 12px;
+  width: fit-content; max-width: 100%; min-width: 0; margin: 0; padding: 8px 12px 8px 8px;
+  border: 1px solid var(--border-color); border-radius: 24px; text-align: left;
+  background: var(--glass); box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  transition: transform .35s var(--ease-spring), box-shadow .3s ease, border-color .25s ease;
+}
+.pj-ico {
+  display: grid; place-items: center; flex: none; width: 46px; height: 46px; border-radius: 16px;
+  color: var(--on-accent); background: linear-gradient(135deg, var(--light-blue), var(--accent-deep));
+  box-shadow: 0 10px 18px -12px color-mix(in srgb, var(--logo-deep, #1f5f8b) 80%, transparent);
+  transition: transform .45s var(--ease-spring);
+}
+.pj-ico svg { width: 24px; height: 24px; }
+.pj-txt { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.project-summary__open .project-summary__name {
+  font-size: 11.5px; line-height: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--text-secondary);
+}
+.project-summary__open .project-summary__type {
+  display: block; font-size: 19px; line-height: 24px; font-weight: 700; letter-spacing: -.02em; color: var(--text-title);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.pj-chev {
+  display: grid; place-items: center; flex: none; width: 30px; height: 30px; margin-left: 2px; border-radius: 50%;
+  color: var(--text-secondary); background: color-mix(in srgb, var(--text) 7%, transparent);
+  transition: transform .5s var(--ease-spring), background-color .25s ease, color .25s ease;
+}
+.pj-chev svg { width: 16px; height: 16px; }
+@media (hover: hover) {
+  .project-summary__open:hover { transform: translateY(-2px); border-color: var(--accent-deep); box-shadow: var(--glass-shadow), var(--lift-shadow); }
+  .project-summary__open:hover .pj-ico { transform: rotate(-6deg) scale(1.06); }
+  .project-summary__open:hover .pj-chev { background: var(--accent-blue); color: #fff; }
+}
+.project-summary__open:active { transform: scale(.97); }
+.project-summary__open[aria-expanded="true"] .pj-chev { transform: rotate(180deg); background: var(--accent-blue); color: #fff; }
+
+/* Contract details pop-up */
+dialog.cd {
+  width: min(520px, calc(100% - 32px)); max-width: none; max-height: min(640px, calc(100dvh - 48px));
+  margin: auto; padding: 0; border: 0; border-radius: 30px; overflow: hidden;
+  background: var(--surface); color: var(--text);
+  box-shadow: 0 34px 80px -28px rgba(0, 0, 0, .5), 0 0 0 1px var(--border-color);
+  transform-origin: var(--ox, 50%) var(--oy, 0%);
+}
+dialog.cd:not([open]) { display: none; }
+dialog.cd[open] { display: flex; flex-direction: column; animation: cdIn .6s var(--ease-spring) both; }
+dialog.cd.is-closing { animation: cdOut .26s cubic-bezier(.4, 0, 1, 1) forwards; }
+dialog.cd::backdrop { background: rgba(70, 80, 105, .3); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+:root[data-theme="dark"] dialog.cd::backdrop { background: rgba(5, 5, 28, .55); }
+dialog.cd[open]::backdrop { animation: cdFade .4s ease both; }
+dialog.cd.is-closing::backdrop { animation: cdFadeOut .26s ease forwards; }
+@keyframes cdIn { from { opacity: 0; transform: translateY(-10px) scale(.78); } 45% { opacity: 1; } to { opacity: 1; transform: none; } }
+@keyframes cdOut { to { opacity: 0; transform: translateY(-8px) scale(.82); } }
+@keyframes cdFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes cdFadeOut { from { opacity: 1; } to { opacity: 0; } }
+@keyframes cdUp { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes cdDown { to { transform: translateY(100%); } }
+@keyframes cdRise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes cdGrow { from { transform: scaleX(0); } to { transform: none; } }
+
+/* Header banner */
+.cd__head {
+  position: relative; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex: none;
+  padding: 22px 16px 20px 22px; color: var(--on-accent);
+  background: linear-gradient(135deg, var(--light-blue), var(--accent-deep));
+}
+.cd__heads { min-width: 0; }
+.cd__eyebrow { font-size: 11.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--on-accent-secondary); }
+.cd__title { margin-top: 2px; font-size: 24px; line-height: 1.2; font-weight: 700; letter-spacing: -.03em; color: var(--on-accent); }
+.cd__no { display: inline-block; margin-top: 10px; padding: 3px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; background: color-mix(in srgb, var(--on-accent) 14%, transparent); }
+.cd .glass-btn::after { display: none; }
+.cd .glass-btn { background: color-mix(in srgb, var(--surface) 55%, transparent); }
+
+.cd__body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 18px 22px 22px; }
+.cd-hero { padding: 14px 16px; border-radius: 20px; border: 1px solid var(--border-color); background: color-mix(in srgb, var(--text) 4%, var(--surface)); }
+.cd-hero__row { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+.cd-hero__row .r { text-align: right; }
+.cd-hero small { display: block; font-size: 12.5px; color: var(--text-secondary); }
+.cd-hero b { display: block; margin-top: 2px; font-size: 22px; line-height: 1.15; font-weight: 700; letter-spacing: -.03em; }
+.cd-hero__bar { height: 8px; margin-top: 12px; overflow: hidden; border-radius: 999px; background: color-mix(in srgb, var(--text) 8%, var(--surface)); }
+.cd-hero__bar span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--light-blue), var(--accent-deep)); transform-origin: left; }
+.cd[open] .cd-hero__bar span { animation: cdGrow .9s var(--ease-out) .45s backwards; }
+
+.cd__sub { margin-top: 22px; font-size: 12.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--text-secondary); }
+.cd-kv { margin: 6px 0 0; }
+.cd-kv div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--border-color); font-size: 14px; }
+.cd-kv div:last-child { border-bottom: 0; }
+.cd-kv dt { flex: none; color: var(--text-secondary); }
+.cd-kv dd { margin: 0; text-align: right; font-weight: 600; overflow-wrap: anywhere; }
+.cd-parties { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-top: 10px; }
+.cd-party { display: flex; align-items: center; gap: 12px; min-width: 0; padding: 12px 14px; border-radius: 18px; border: 1px solid var(--border-color); background: color-mix(in srgb, var(--text) 4%, var(--surface)); }
+.cd-party i { display: grid; place-items: center; flex: none; width: 42px; height: 42px; border-radius: 50%; font-style: normal; font-size: 14px; font-weight: 700; color: var(--on-accent); background: linear-gradient(135deg, var(--light-blue), var(--accent-deep)); }
+.cd-party span { min-width: 0; }
+.cd-party small { display: block; font-size: 12px; color: var(--text-secondary); }
+.cd-party b { display: block; font-size: 14.5px; overflow-wrap: anywhere; }
+.cd .card__text { margin-top: 12px; font-size: 13px; line-height: 1.45; }
+.cd .btn-row { margin-top: 18px; }
+
+/* Content rises in one by one while the box opens */
+.cd[open] .cd-a { animation: cdRise .55s var(--ease-out) both; animation-delay: calc(var(--k, 0) * 55ms + 180ms); }
+.cd.is-closing .cd-a { animation: none; }
+
+@media (max-width: 767px) {
+  .project-summary__open .project-summary__type { font-size: 18px; }
+  dialog.cd { width: 100%; max-width: 100%; max-height: min(660px, calc(100dvh - 32px)); margin: auto 0 0; border-radius: 30px 30px 0 0; }
+  dialog.cd[open] { animation: cdUp .5s cubic-bezier(.22, 1, .36, 1) both; }
+  dialog.cd.is-closing { animation: cdDown .3s cubic-bezier(.45, 0, .25, 1) forwards; }
+  .cd__head { padding-top: 26px; }
+  .cd__head::before { content: ""; position: absolute; top: 8px; left: 50%; width: 40px; height: 4px; margin-left: -20px; border-radius: 4px; background: color-mix(in srgb, var(--on-accent) 35%, transparent); }
+  .cd__body { padding-bottom: calc(22px + env(safe-area-inset-bottom, 0px)); }
+}

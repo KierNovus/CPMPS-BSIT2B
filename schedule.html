@@ -5,16 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Calendar · CPMS</title>
   <link rel="stylesheet" href="placement.css">
+  <link rel="stylesheet" href="schedule.css">
   <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('cpms-theme')||'light')}catch(e){}</script>
 </head>
 <body>
+  <!-- soft static glow, same idea as the sign-in page -->
+  <div class="sched-bg" aria-hidden="true"><span class="a"></span><span class="b"></span></div>
+
   <div class="app">
 
     <!-- Sidebar: always visible on tablet+, slide-in drawer on phones -->
     <aside class="sidebar" id="sidebar" aria-label="Project navigation">
-      <a class="glass-btn glass-btn--lg glass-btn--tint sidebar__account" href="user.html" aria-label="Home">
-        <span class="icon-slot" aria-hidden="true"><img src="websitelogo.jpg" alt=""></span>
-      </a>
+      <div class="sidebar__brand" role="img" aria-label="!GHOST Project Central Hub">
+        <svg viewBox="-2 -1 96 96" aria-hidden="true" focusable="false">
+          <rect class="lg-fill" x="12" y="18" width="68" height="6" rx="3"/>
+          <path class="lg-acc" fill="none" stroke-width="2" stroke-linecap="round" d="M33 8 L14 19 M33 8 L78 19"/>
+          <path class="lg-line" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M28 80 V24 M38 80 V24 M28 78 L38 66 L28 54 L38 42 L28 30"/>
+          <path class="lg-line" fill="none" stroke-width="2.5" stroke-linecap="round" d="M70 24 V46"/>
+          <rect class="lg-acc-fill" x="60" y="46" width="20" height="12" rx="2"/>
+          <rect class="lg-fill" x="16" y="80" width="34" height="6" rx="3"/>
+        </svg>
+        <span><b>!GHOST</b><small>PROJECT CENTRAL HUB</small></span>
+      </div>
       <nav class="sidebar__nav" aria-label="Project sections">
         <a class="side-item" href="user.html" aria-current="page">Home</a>
         <a class="side-item" href="file.html">File Manager</a>
@@ -30,6 +42,9 @@
 
     <div class="workspace">
       <header class="home-nav">
+        <a class="glass-btn back-btn" href="user.html" aria-label="Back to Home">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </a>
         <h1 class="home-nav__title">Calendar</h1>
         <a class="glass-btn tablet-only" href="notification.html" aria-label="Notifications">
           <span class="icon-slot" aria-hidden="true"><img src="nav.jpg" alt=""></span>
@@ -42,8 +57,7 @@
       <main class="dashboard">
         <section class="project-summary">
           <div class="project-summary__details">
-            <p class="project-summary__name">Calendar</p>
-
+            <p class="project-summary__type">Site weather, schedule and deadlines</p>
           </div>
           <button class="glass-btn phone-only" type="button" aria-label="Project menu"
                   aria-controls="sidebar" aria-expanded="false" data-menu-toggle>
@@ -51,16 +65,98 @@
           </button>
         </section>
 
-        <section class="card card--calendar">
-          <h2 class="card__heading">Calendar</h2>
-          <p class="card__text">View your project schedule and deadlines.</p>
-        </section>
+        <div class="sched">
+
+          <!-- Month -->
+          <section class="card glass month" aria-labelledby="cal-label">
+            <div class="month__head">
+              <h2 class="month__label" id="cal-label"></h2>
+              <div class="month__nav">
+                <button class="glass-btn" type="button" id="prev" aria-label="Previous month">&#8249;</button>
+                <button class="glass-btn" type="button" id="next" aria-label="Next month">&#8250;</button>
+                <button class="btn btn--primary ev-new" type="button" id="newEv" aria-haspopup="dialog">+ New</button>
+                <button class="fchip fchip--today" type="button" id="today" aria-label="Back to today">Today <span class="fchip__n" id="today-n" hidden></span></button>
+              </div>
+            </div>
+            <p class="wxnote" id="wxnote" aria-live="polite"></p>
+            <div class="chips" id="chips" role="group" aria-label="Filter schedule"></div>
+            <div class="dow" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+            <div class="mgrid" id="mgrid"></div>
+          </section>
+
+          <!-- Selected day -->
+          <section class="card glass agenda" aria-labelledby="ag-day">
+            <div class="agenda__top">
+              <div><p class="eyebrow" id="ag-dow"></p><h2 class="agenda__day" id="ag-day"></h2></div>
+              <button class="btn btn--primary" type="button" id="agAdd" aria-haspopup="dialog">+ Add</button>
+            </div>
+            <div class="agenda__wx" id="ag-wx"></div>
+            <ol class="alist" id="alist"></ol>
+            <p class="card__text" id="ag-empty" hidden>Nothing scheduled for this day. Tap + Add to compose one.</p>
+          </section>
+
+          <!-- Deadlines -->
+          <section class="card glass due" aria-labelledby="due-h">
+            <h2 class="card__heading" id="due-h">Upcoming deadlines</h2>
+            <ol class="dlist" id="dlist"></ol>
+            <div class="btn-row">
+              <a class="btn btn--primary" href="project_report.html">Submit daily report</a>
+              <a class="btn" href="rfi.html">Open RFIs</a>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- Compose / edit an event -->
+        <dialog class="ev" id="evDlg" aria-labelledby="ev-h">
+          <form id="evForm" novalidate>
+            <header class="ev__head">
+              <div>
+                <p class="ev__eyebrow" id="evEye">New event</p>
+                <h2 class="ev__title" id="ev-h">Add to calendar</h2>
+              </div>
+              <button class="glass-btn" type="button" id="evX" aria-label="Close">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+              </button>
+            </header>
+            <span class="ev__bar" aria-hidden="true"></span>
+            <div class="ev__body">
+              <label class="ev__f ev-a">What is it about
+                <input id="evT" autocomplete="off" placeholder="e.g. Coordination meeting with Santos Plumbing">
+              </label>
+              <div class="ev__f ev-a" id="evTypesBox">Kind
+                <div class="ev-types" id="evTypes" role="radiogroup" aria-label="Kind of event"></div>
+              </div>
+              <div class="ev__row ev-a">
+                <label class="ev__f">Date<input id="evD" type="date"></label>
+                <label class="ev__f">Time<input id="evTm" type="time" value="09:00"></label>
+              </div>
+              <p class="ev__warn" id="evWarn" hidden></p>
+              <div class="ev__f ev-a">Who is involved
+                <div class="ev-who" id="evWho" role="group" aria-label="People involved"></div>
+              </div>
+              <label class="ev__f ev-a">Agenda or notes
+                <textarea id="evN" rows="3" placeholder="What needs to be tackled"></textarea>
+              </label>
+              <p class="ev__by ev-a" id="evBy"></p>
+            </div>
+            <footer class="ev__foot">
+              <button class="btn btn--primary" type="submit" id="evSave">Save event</button>
+              <button class="btn" type="button" id="evCancel">Cancel</button>
+              <button class="btn ev__del" type="button" id="evDel" hidden>Delete</button>
+            </footer>
+          </form>
+        </dialog>
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
       </main>
     </div>
 
-    <!-- Floating buttons: AI assistant and Messages -->
+    <!-- Floating buttons: Camera, AI assistant and Messages -->
     <div class="floating">
-      <div class="floating__stack">
+      <button class="fab-toggle" type="button" id="fabToggle" aria-expanded="true" aria-controls="fabs" aria-label="Hide quick buttons">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+      </button>
+      <div class="floating__stack" id="fabs">
         <div class="floating__item floating__item--camera">
           <a href="camera.html" class="glass-btn glass-btn--lg" aria-label="Camera">
             <span class="icon-slot" aria-hidden="true"><img src="cameralogo.jpg" alt=""></span>
@@ -102,5 +198,7 @@
 
   </div>
   <script src="nav.js"></script>
+  <script src="calendar-data.js"></script>
+  <script src="schedule.js"></script>
 </body>
 </html>

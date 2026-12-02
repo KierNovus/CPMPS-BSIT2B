@@ -1,0 +1,74 @@
+/* RFI page. Load AFTER placement.css. */
+.dashboard > .rfi { grid-column: 1 / -1; }
+.rfi { display: grid; gap: 16px; min-width: 0; }
+@media (min-width: 1000px) { .rfi { grid-template-columns: minmax(0,1fr) minmax(0,1.2fr); align-items: start; }  }
+.rfi .card { min-height: 0; }
+.rfi__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.rfi__rows { display: grid; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+.rfi__rows li { display: grid; gap: 3px; padding: 12px 14px; border-radius: 16px; border: 1px solid var(--border-color); background: var(--bg); box-shadow: inset 4px 0 0 var(--c); }
+.rfi__rows b { font-size: 14.5px; } .rfi__rows small { font-size: 12.5px; color: var(--text-secondary); }
+.rfi__rows .pill { justify-self: start; }
+.pill { --c: #c9820a; display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 600; color: var(--c); background: color-mix(in srgb, var(--c) 14%, transparent); }
+.rfi__f { display: grid; gap: 4px; margin-top: 12px; font-size: 13px; color: var(--text-secondary); }
+.rfi__f input, .rfi__f select, .rfi__f textarea, .rfi__act textarea { width: 100%; padding: 10px 14px; border: 1px solid var(--border-color); border-radius: 14px; background: var(--bg); color: var(--text); font: inherit; font-size: 16px; }
+.rfi__meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; margin-top: 8px; font-size: 13px; color: var(--text-secondary); }
+.rfi__meta span:first-child { color: var(--text); font-weight: 600; }
+.rfi__path { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 14px; }
+.rfi__path span { padding: 6px 12px; border-radius: 999px; font-size: 13px; border: 1px solid var(--border-color); background: var(--bg); }
+.rfi__path span.is-here { background: var(--light-blue); color: var(--on-accent); font-weight: 700; border-color: transparent; }
+.rfi__path i { font-style: normal; color: var(--text-secondary); }
+.rfi__body { margin-top: 12px; padding: 12px 14px; border-radius: 14px; background: var(--bg); font-size: 14.5px; line-height: 1.45; white-space: pre-wrap; }
+.rfi__files { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.rfi__files span { padding: 4px 10px; border-radius: 10px; font-size: 12.5px; background: color-mix(in srgb, var(--accent-blue) 14%, transparent); color: var(--accent-blue); }
+.rfi__act { display: grid; gap: 10px; margin-top: 16px; padding: 14px; border-radius: 18px; border: 1px solid var(--accent-blue); }
+.rfi__act p { font-size: 14px; }
+
+/* Compose icon + overlay box (native dialog: always above the whole page, including the navigation) */
+.rfi__compose { color: var(--on-accent); touch-action: manipulation; }
+dialog.rfi-ov { width: min(540px, calc(100% - 32px)); max-width: none; max-height: none; margin: auto; padding: 0; border: 0; overflow: visible; background: transparent; color: var(--text); }
+dialog.rfi-ov:not([open]) { display: none; }
+dialog.rfi-ov::backdrop { background: rgba(200, 200, 207, 0.4); }
+:root[data-theme="dark"] dialog.rfi-ov::backdrop { background: rgba(120, 120, 150, 0.3); }
+/* The page behind is kept still by rfi.js (blocks scrolling on the gray area), with no layout change */
+dialog.rfi-ov { overscroll-behavior: contain; }
+/* Fallback for browsers without <dialog> support */
+dialog.rfi-ov.is-fb { position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center; width: 100%; margin: 0; background: rgba(200, 200, 207, 0.4); }
+dialog.rfi-ov.is-fb .rfi-modal { width: min(540px, calc(100% - 32px)); }
+
+.rfi-modal { display: flex; flex-direction: column; height: min(480px, calc(100dvh - 48px)); overflow: hidden; border-radius: 28px;
+  background: var(--surface); box-shadow: 0 24px 60px -24px rgba(0,0,0,.35), 0 0 0 1px var(--border-color); }
+.rfi-modal__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex: none; padding: 16px 16px 12px 22px; border-bottom: 1px solid var(--border-color); }
+.rfi-modal .glass-btn::after { display: none; }
+.rfi-modal__body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 4px 22px 16px; }
+.rfi-modal__foot { display: flex; gap: 8px; flex: none; padding: 12px 22px 16px; border-top: 1px solid var(--border-color); }
+
+/* Phones: the box spans the full width and sits flush on the bottom edge. Same height as on every other device. */
+@media (max-width: 767px) {
+  dialog.rfi-ov { width: 100%; max-width: 100%; margin: auto 0 0; inset-inline: 0; }
+  dialog.rfi-ov.is-fb { align-items: flex-end; }
+  dialog.rfi-ov.is-fb .rfi-modal { width: 100%; }
+  .rfi-modal { width: 100%; border-radius: 28px 28px 0 0; }
+  .rfi-modal__foot { padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
+}
+
+/* ---------- Open / close animation ---------- */
+@keyframes rfiIn  { from { opacity: 0; transform: translateY(28px) scale(.94); } to { opacity: 1; transform: none; } }
+@keyframes rfiOut { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(20px) scale(.96); } }
+@keyframes rfiUp   { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes rfiDown { from { transform: none; } to { transform: translateY(100%); } }
+@keyframes rfiFadeIn  { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rfiFadeOut { from { opacity: 1; } to { opacity: 0; } }
+
+dialog.rfi-ov[open] .rfi-modal { animation: rfiIn .45s var(--ease-spring) both; }
+dialog.rfi-ov[open]::backdrop { animation: rfiFadeIn .3s ease both; }
+dialog.rfi-ov.is-fb[open] { animation: rfiFadeIn .3s ease both; }
+dialog.rfi-ov.is-closing .rfi-modal { animation: rfiOut .22s cubic-bezier(.4, 0, 1, 1) forwards; }
+dialog.rfi-ov.is-closing::backdrop { animation: rfiFadeOut .22s ease forwards; }
+dialog.rfi-ov.is-fb.is-closing { animation: rfiFadeOut .22s ease forwards; }
+/* Phones: the box slides up from the bottom edge and slides back down */
+@media (max-width: 767px) {
+  dialog.rfi-ov[open] .rfi-modal { animation: rfiUp .42s cubic-bezier(.22, 1, .36, 1) both; }
+  dialog.rfi-ov.is-closing .rfi-modal { animation: rfiDown .24s cubic-bezier(.4, 0, 1, 1) forwards; }
+}
+.rfi__act .rfi__f { margin: 0; }
+.rfi__rows .rfi__files { margin-top: 4px; }

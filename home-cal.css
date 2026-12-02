@@ -1,0 +1,28 @@
+/* Summary inside the Home "Calendar" card. Loaded after placement.css. */
+.calsum { display: grid; gap: 8px; margin-top: 12px; }
+.calsum__wx {
+  display: flex; align-items: flex-start; gap: 8px;
+  padding: 8px 10px; border-radius: 14px;
+  font-size: 13px; line-height: 1.35; color: var(--text-secondary);
+  background: color-mix(in srgb, var(--text) 4%, var(--surface));
+  border: 1px solid var(--border-color);
+}
+.calsum__wx svg { width: 22px; height: 22px; flex: none; color: var(--accent-blue); }
+.calsum__wx b { display: block; color: var(--text); font-size: 14px; }
+.calsum__label {
+  margin-top: 4px; font-size: 12px; font-weight: 600;
+  letter-spacing: .06em; text-transform: uppercase; color: var(--text-secondary);
+}
+.calsum__list { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.calsum__list li {
+  display: grid; grid-template-columns: 58px 1fr; gap: 8px; align-items: baseline;
+  padding: 6px 10px; border-radius: 10px; font-size: 14px; line-height: 1.3;
+  background: color-mix(in srgb, var(--c) 12%, transparent);
+  box-shadow: inset 3px 0 0 var(--c);
+}
+.calsum__list .t { font-size: 12px; font-weight: 600; color: var(--text-secondary); }
+.calsum__list .none { display: block; box-shadow: none; background: none; padding: 0; color: var(--text-secondary); }
+.calsum__next { font-size: 13px; color: var(--text-secondary); }
+.calsum__next b { color: var(--text); }
+.calsum__next .soon { color: #d64545; font-weight: 600; }
+.calsum__more { margin-top: 12px; color: var(--accent-blue); font-weight: 600; }

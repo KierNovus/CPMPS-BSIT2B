@@ -5,16 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Budget · CPMS</title>
   <link rel="stylesheet" href="placement.css">
+  <link rel="stylesheet" href="budget.css">
   <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('cpms-theme')||'light')}catch(e){}</script>
 </head>
 <body>
+  <!-- soft static glow, same idea as the Calendar page -->
+  <div class="bud-bg" aria-hidden="true"><span class="a"></span><span class="b"></span></div>
+
   <div class="app">
 
     <!-- Sidebar: always visible on tablet+, slide-in drawer on phones -->
     <aside class="sidebar" id="sidebar" aria-label="Project navigation">
-      <a class="glass-btn glass-btn--lg glass-btn--tint sidebar__account" href="user.html" aria-label="Home">
-        <span class="icon-slot" aria-hidden="true"><img src="websitelogo.jpg" alt=""></span>
-      </a>
+      <div class="sidebar__brand" role="img" aria-label="!GHOST Project Central Hub">
+        <svg viewBox="-2 -1 96 96" aria-hidden="true" focusable="false">
+          <rect class="lg-fill" x="12" y="18" width="68" height="6" rx="3"/>
+          <path class="lg-acc" fill="none" stroke-width="2" stroke-linecap="round" d="M33 8 L14 19 M33 8 L78 19"/>
+          <path class="lg-line" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M28 80 V24 M38 80 V24 M28 78 L38 66 L28 54 L38 42 L28 30"/>
+          <path class="lg-line" fill="none" stroke-width="2.5" stroke-linecap="round" d="M70 24 V46"/>
+          <rect class="lg-acc-fill" x="60" y="46" width="20" height="12" rx="2"/>
+          <rect class="lg-fill" x="16" y="80" width="34" height="6" rx="3"/>
+        </svg>
+        <span><b>!GHOST</b><small>PROJECT CENTRAL HUB</small></span>
+      </div>
       <nav class="sidebar__nav" aria-label="Project sections">
         <a class="side-item" href="user.html" aria-current="page">Home</a>
         <a class="side-item" href="file.html">File Manager</a>
@@ -22,6 +34,7 @@
         <a class="side-item" href="rfi.html">RFIs</a>
         <a class="side-item" href="report.html">Issues</a>
         <a class="side-item" href="order.html">Change Orders</a>
+        <a class="side-item" href="punchlist.html">Punch list</a>
         <a class="side-item" href="notes.html">Notes</a>
         <a class="side-item" href="project_report.html">Project reports</a>
       </nav>
@@ -30,6 +43,9 @@
 
     <div class="workspace">
       <header class="home-nav">
+        <a class="glass-btn back-btn" href="user.html" aria-label="Back to Home">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </a>
         <h1 class="home-nav__title">Budget</h1>
         <a class="glass-btn tablet-only" href="notification.html" aria-label="Notifications">
           <span class="icon-slot" aria-hidden="true"><img src="nav.jpg" alt=""></span>
@@ -42,8 +58,7 @@
       <main class="dashboard">
         <section class="project-summary">
           <div class="project-summary__details">
-            <p class="project-summary__name">Budget</p>
-
+            <p class="project-summary__type">Contract and payment details</p>
           </div>
           <button class="glass-btn phone-only" type="button" aria-label="Project menu"
                   aria-controls="sidebar" aria-expanded="false" data-menu-toggle>
@@ -51,16 +66,58 @@
           </button>
         </section>
 
-        <section class="card card--budget">
-          <h2 class="card__heading">Budget Overview</h2>
-          <p class="card__text">Manage your project budget here.</p>
-        </section>
+        <div class="bud">
+
+          <!-- Payment summary -->
+          <section class="card glass bsum" aria-labelledby="sum-h">
+            <p class="eyebrow" id="sum-h">Contract amount</p>
+            <p class="bsum__amount" id="sumAmount"></p>
+            <p class="bsum__sub" id="sumSub"></p>
+            <div class="pbar" id="pbar" role="progressbar" aria-label="Percent of contract paid" aria-valuemin="0" aria-valuemax="100"><span id="pfill"></span></div>
+            <div class="stats">
+              <div class="stat"><small>Paid</small><b id="stPaid"></b></div>
+              <div class="stat"><small>Remaining balance</small><b id="stRem"></b></div>
+              <div class="stat"><small>Percent paid</small><b id="stPct"></b></div>
+              <div class="stat"><small>Next payment</small><b id="stNext"></b><em id="stNextSub"></em></div>
+            </div>
+          </section>
+
+          <!-- Payment schedule -->
+          <section class="card glass bpay" aria-labelledby="pay-h">
+            <h2 class="card__heading" id="pay-h">Payment schedule</h2>
+            <p class="card__text">Progress billing by milestone.</p>
+            <ol class="plist" id="plist"></ol>
+          </section>
+
+          <!-- Change order impact -->
+          <section class="card glass bchg" aria-labelledby="chg-h">
+            <h2 class="card__heading" id="chg-h">Change order impact</h2>
+            <div class="sumrow" style="margin-top:10px"><span>Original contract</span><span id="cgOrig"></span></div>
+            <div class="sumrow"><span>Approved change orders</span><span id="cgAppr"></span></div>
+            <div class="sumrow sumrow--total"><span>Revised contract</span><span id="cgRev"></span></div>
+            <ul class="clist" id="clist"></ul>
+            <div class="pending" id="pending"></div>
+            <div class="btn-row">
+              <a class="btn btn--primary" href="order.html">Open Change Orders</a>
+            </div>
+          </section>
+
+          <!-- Payment history -->
+          <section class="card glass bhis" aria-labelledby="his-h">
+            <h2 class="card__heading" id="his-h">Payment history</h2>
+            <ol class="plist" id="hlist"></ol>
+          </section>
+
+        </div>
       </main>
     </div>
 
-    <!-- Floating buttons: AI assistant and Messages -->
+    <!-- Floating buttons: Camera, AI assistant and Messages (tuck away and bring back, same as Calendar) -->
     <div class="floating">
-      <div class="floating__stack">
+      <button class="fab-toggle" type="button" id="fabToggle" aria-expanded="true" aria-controls="fabs" aria-label="Hide quick buttons">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+      </button>
+      <div class="floating__stack" id="fabs">
         <div class="floating__item floating__item--camera">
           <a href="camera.html" class="glass-btn glass-btn--lg" aria-label="Camera">
             <span class="icon-slot" aria-hidden="true"><img src="cameralogo.jpg" alt=""></span>
@@ -102,5 +159,7 @@
 
   </div>
   <script src="nav.js"></script>
+  <script src="budget-data.js"></script>
+  <script src="budget.js"></script>
 </body>
 </html>

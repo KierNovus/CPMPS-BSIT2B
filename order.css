@@ -1,0 +1,195 @@
+/* order.css  →  styles for order.html (Change Orders page). Load AFTER placement.css.
+   Each section below is named the same as the HTML comment it styles.
+   Same look as Budget and Calendar. No JavaScript needed:
+   rows open with <details>, and the "New change order" form
+   opens with the popover attribute. */
+
+:root { --logo-deep: #1f5f8b; --link: rgb(31, 98, 125); }
+:root[data-theme="dark"] { --logo-deep: #5aa9ff; --link: #8fb8ff; }
+
+/* ==========  BACKGROUND GLOW  ==========
+   HTML: <div class="bud-bg">  (same name as the Budget page, so the glow stays when you switch pages) */
+.bud-bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.bud-bg span { position: absolute; border-radius: 50%; filter: blur(60px); }
+.bud-bg .a {
+  width: 46vmax; height: 46vmax; left: -14vmax; top: -18vmax;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--light-blue) 85%, transparent), transparent 72%);
+}
+.bud-bg .b {
+  width: 40vmax; height: 40vmax; right: -14vmax; bottom: -20vmax;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--logo-deep) 40%, transparent), transparent 72%);
+}
+.app { z-index: 1; }
+
+/* ==========  PAGE LAYOUT  ==========
+   HTML: <div class="order">  holds all the cards */
+.dashboard > .order { grid-column: 1 / -1; }
+.order { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); min-width: 0; }
+.order .glass {
+  min-height: 0; padding: 22px; border-radius: 28px;
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(22px) saturate(1.3);
+  backdrop-filter: blur(22px) saturate(1.3);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--glass-shadow), 0 34px 60px -34px color-mix(in srgb, var(--logo-deep) 55%, transparent);
+}
+/* Phones: Summary, Waiting for approval, then the log. Laptops: Summary on top, log on the left, approval on the right. */
+@media (min-width: 1000px) {
+  .order {
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    grid-template-areas: "summary summary" "log approval";
+    align-items: start;
+  }
+  .order-summary { grid-area: summary; } .order-log { grid-area: log; } .order-approval { grid-area: approval; }
+}
+@media (max-width: 640px) {
+  .order .glass { padding: 16px; border-radius: 24px; }
+}
+
+/* ==========  SMALL TEXT AND HEADER ROW  ==========
+   HTML: .order-eyebrow (small blue label), .order-head (label + button row) */
+.order-eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--link); }
+.order .card__heading { font-size: 19px; line-height: 24px; }
+.order .card__text { margin-top: 6px; font-size: 13.5px; }
+.order-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 12px; }
+.order .btn-row { margin-top: 16px; }
+
+/* ==========  SUMMARY CARD  ==========
+   HTML comment: <!-- Summary -->   classes: .order-summary, .order-stats, .order-stat */
+.order-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+@media (min-width: 640px) { .order-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.order-stat {
+  min-width: 0; padding: 12px 14px; border-radius: 16px;
+  border: 1px solid var(--border-color);
+  background: color-mix(in srgb, var(--text) 4%, var(--surface));
+  box-shadow: inset 0 3px 0 var(--c, transparent);
+}
+.order-stat small { display: block; font-size: 12px; color: var(--text-secondary); }
+.order-stat b {
+  display: block; margin-top: 2px; font-size: clamp(17px, 4.6vw, 22px); line-height: 1.2;
+  font-weight: 700; letter-spacing: -.02em; color: var(--c, var(--text)); overflow-wrap: anywhere;
+}
+.order-stat em { display: block; margin-top: 2px; font-style: normal; font-size: 12px; line-height: 1.3; color: var(--text-secondary); }
+
+/* ==========  CHANGE ORDER LOG  ==========
+   HTML comment: <!-- Change order log -->   classes: .order-log, .order-list, .order-item, .order-pill
+   Rows open and close with <details>, no JS. */
+@keyframes order-row-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.order-list { display: grid; gap: 10px; margin: 16px 0 0; padding: 0; list-style: none; }
+.order-item {
+  overflow: hidden; border-radius: 16px;
+  border: 1px solid var(--border-color);
+  background: color-mix(in srgb, var(--text) 4%, var(--surface));
+  box-shadow: inset 4px 0 0 var(--c);
+  animation: order-row-in .45s var(--ease-out) backwards;
+  animation-delay: calc(var(--i, 0) * 60ms + 250ms);
+}
+.order-item summary {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 4px 12px;
+  padding: 12px 12px 12px 16px; cursor: pointer; list-style: none;
+  transition: background-color .2s ease;
+}
+.order-item summary::-webkit-details-marker { display: none; }
+@media (hover: hover) { .order-item summary:hover { background: var(--hover); } }
+.order-item .order-item__id { display: block; font-size: 12px; font-weight: 600; color: var(--text-secondary); }
+.order-item summary b { display: block; margin-top: 1px; font-size: 14.5px; line-height: 1.3; }
+.order-item summary small { display: block; margin-top: 2px; font-size: 12px; line-height: 1.35; color: var(--text-secondary); }
+.order-item .order-item__right { display: grid; justify-items: end; gap: 4px; text-align: right; }
+.order-item .order-item__amount { font-size: 14.5px; font-weight: 700; white-space: nowrap; }
+.order-item__chevron {
+  width: 18px; height: 18px; fill: none; stroke: var(--text-secondary); stroke-width: 2;
+  stroke-linecap: round; stroke-linejoin: round; transition: transform .3s var(--ease-spring);
+}
+details[open] .order-item__chevron { transform: rotate(180deg); }
+
+.order-pill {
+  display: inline-block; padding: 2px 10px; border-radius: 999px; white-space: nowrap;
+  font-size: 11.5px; font-weight: 600; color: var(--p, var(--c));
+  background: color-mix(in srgb, var(--p, var(--c)) 14%, transparent);
+}
+
+/* Inside an opened row: .order-item__body, .order-details (info boxes), .order-files (attachments) */
+@keyframes order-open { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+.order-item__body {
+  display: grid; gap: 12px; padding: 12px 16px 16px;
+  border-top: 1px solid var(--border-color);
+  animation: order-open .3s var(--ease-out);
+}
+.order-item__body > p { font-size: 14px; line-height: 1.45; }
+.order-item__body .btn-row { margin: 0; }
+.order-item__body .btn { min-height: 36px; padding: 6px 14px; font-size: 14px; }
+
+.order-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+@media (min-width: 640px) { .order-details { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.order-details div { min-width: 0; padding: 8px 10px; border-radius: 12px; border: 1px solid var(--border-color); background: var(--surface); }
+.order-details small { display: block; font-size: 11.5px; color: var(--text-secondary); }
+.order-details b { display: block; margin-top: 1px; font-size: 13.5px; overflow-wrap: anywhere; }
+
+.order-files { display: flex; flex-wrap: wrap; gap: 6px; }
+.order-files span {
+  padding: 4px 10px; border-radius: 10px; font-size: 12.5px;
+  background: color-mix(in srgb, var(--accent-blue) 14%, transparent); color: var(--accent-blue);
+}
+.order-files a { padding: 4px 10px; border-radius: 10px; font-size: 12.5px; font-weight: 600; color: var(--link); border: 1px solid var(--border-color); }
+
+/* ==========  WAITING FOR APPROVAL CARD  ==========
+   HTML comment: <!-- Waiting for approval -->   classes: .order-approval, .order-steps (add .done / .now on each <li>) */
+.order-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 18px 0 0; padding: 0; list-style: none; }
+.order-steps li { position: relative; padding-top: 26px; text-align: center; font-size: 12px; line-height: 1.3; color: var(--text-secondary); }
+.order-steps li::before {
+  content: ""; position: absolute; top: 0; left: 50%; z-index: 1;
+  width: 18px; height: 18px; margin-left: -9px; border-radius: 50%;
+  border: 2px solid var(--border-color); background: var(--surface);
+}
+.order-steps li:not(:first-child)::after { content: ""; position: absolute; top: 8px; right: 50%; width: 100%; height: 2px; background: var(--border-color); }
+.order-steps .done::before { background: var(--accent-blue); border-color: var(--accent-blue); }
+.order-steps .done::after, .order-steps .now::after { background: var(--accent-blue); }
+.order-steps .now { color: var(--text); font-weight: 600; }
+.order-steps .now::before { border-color: var(--accent-blue); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-blue) 22%, transparent); }
+
+/* Cost breakdown: .order-cost, .order-cost__row, .order-cost__row--total */
+.order-cost__row { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; font-size: 14px; }
+.order-cost__row span:first-child { color: var(--text-secondary); }
+.order-cost__row--total { margin-top: 4px; padding-top: 11px; border-top: 1px solid var(--border-color); font-weight: 700; }
+.order-cost__row--total span:first-child { color: var(--text); }
+.order-cost { margin-top: 14px; }
+
+/* ==========  NEW CHANGE ORDER FORM (pop-up)  ==========
+   HTML comment: <!-- New change order form -->   classes: .order-form, .order-form__head/__body/__foot, .order-field, .order-field-row
+   Opens with the popover attribute, no JS. */
+.order-form {
+  width: min(540px, calc(100% - 32px)); max-width: none;
+  height: min(580px, calc(100dvh - 48px)); max-height: none;
+  margin: auto; padding: 0; border: 0; border-radius: 28px; overflow: hidden;
+  background: var(--surface); color: var(--text);
+  box-shadow: 0 24px 60px -24px rgba(0, 0, 0, .35), 0 0 0 1px var(--border-color);
+}
+.order-form:popover-open { display: flex; flex-direction: column; animation: order-form-in .45s var(--ease-spring) both; }
+.order-form::backdrop { background: rgba(200, 200, 207, .4); }
+:root[data-theme="dark"] .order-form::backdrop { background: rgba(120, 120, 150, .3); }
+@keyframes order-form-in { from { opacity: 0; transform: translateY(28px) scale(.94); } to { opacity: 1; transform: none; } }
+@keyframes order-form-up { from { transform: translateY(100%); } to { transform: none; } }
+
+.order-form__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex: none; padding: 16px 16px 12px 22px; border-bottom: 1px solid var(--border-color); }
+.order-form .glass-btn::after { display: none; }
+.order-form__body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 4px 22px 16px; }
+.order-form__foot { display: flex; gap: 8px; flex: none; padding: 12px 22px 16px; border-top: 1px solid var(--border-color); }
+
+.order-field { display: grid; gap: 4px; margin-top: 12px; font-size: 13px; color: var(--text-secondary); }
+.order-field input, .order-field select, .order-field textarea {
+  width: 100%; padding: 10px 14px; border: 1px solid var(--border-color); border-radius: 14px;
+  background: var(--bg); color: var(--text); font: inherit; font-size: 16px;
+}
+.order-field input:focus, .order-field select:focus, .order-field textarea:focus {
+  outline: none; border-color: var(--accent-blue);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-blue) 24%, transparent);
+}
+.order-field-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 10px; }
+
+/* Phones: the form is a bottom sheet that slides up */
+@media (max-width: 767px) {
+  .order-form { width: 100%; margin: auto 0 0; border-radius: 28px 28px 0 0; }
+  .order-form:popover-open { animation: order-form-up .42s cubic-bezier(.22, 1, .36, 1) both; }
+  .order-form__foot { padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (max-width: 420px) { .order-field-row { grid-template-columns: minmax(0, 1fr); } }

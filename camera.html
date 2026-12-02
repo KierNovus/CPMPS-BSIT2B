@@ -12,16 +12,25 @@
 
     <!-- Sidebar: always visible on tablet+, slide-in drawer on phones -->
     <aside class="sidebar" id="sidebar" aria-label="Project navigation">
-      <a class="glass-btn glass-btn--lg glass-btn--tint sidebar__account" href="user.html" aria-label="Home">
-        <span class="icon-slot" aria-hidden="true"><img src="websitelogo.jpg" alt=""></span>
-      </a>
+      <div class="sidebar__brand" role="img" aria-label="!GHOST Project Central Hub">
+        <svg viewBox="-2 -1 96 96" aria-hidden="true" focusable="false">
+          <rect class="lg-fill" x="12" y="18" width="68" height="6" rx="3"/>
+          <path class="lg-acc" fill="none" stroke-width="2" stroke-linecap="round" d="M33 8 L14 19 M33 8 L78 19"/>
+          <path class="lg-line" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M28 80 V24 M38 80 V24 M28 78 L38 66 L28 54 L38 42 L28 30"/>
+          <path class="lg-line" fill="none" stroke-width="2.5" stroke-linecap="round" d="M70 24 V46"/>
+          <rect class="lg-acc-fill" x="60" y="46" width="20" height="12" rx="2"/>
+          <rect class="lg-fill" x="16" y="80" width="34" height="6" rx="3"/>
+        </svg>
+        <span><b>!GHOST</b><small>PROJECT CENTRAL HUB</small></span>
+      </div>
       <nav class="sidebar__nav" aria-label="Project sections">
         <a class="side-item" href="user.html">Home</a>
         <a class="side-item" href="file.html">File Manager</a>
-        <a class="side-item" href="gallery.html" aria-current="page">Gallery</a>
+        <a class="side-item" href="gallery.html">Gallery</a>
         <a class="side-item" href="rfi.html">RFIs</a>
         <a class="side-item" href="report.html">Issues</a>
         <a class="side-item" href="order.html">Change Orders</a>
+        <a class="side-item" href="punchlist.html">Punch list</a>
         <a class="side-item" href="notes.html">Notes</a>
         <a class="side-item" href="project_report.html">Project reports</a>
       </nav>
@@ -61,7 +70,7 @@
             </label>
             <a class="btn" href="gallery.html">Go to Gallery</a>
           </div>
-          <p class="card__text" id="photoEmpty">No photos yet.</p>
+          <p class="card__text" id="photoEmpty">Every photo you take is saved to the Gallery.</p>
           <div class="photo-grid" id="photoGrid"></div>
         </section>
       </main>
@@ -111,20 +120,20 @@
 
   </div>
   <script src="nav.js"></script>
+  <script src="photos.js"></script>
   <script>
     (function () {
-      var input = document.getElementById('cameraInput');
-      var grid = document.getElementById('photoGrid');
-      var empty = document.getElementById('photoEmpty');
+      var input = document.getElementById('cameraInput'), grid = document.getElementById('photoGrid'), msg = document.getElementById('photoEmpty');
       input.addEventListener('change', function () {
-        Array.prototype.forEach.call(input.files, function (file) {
-          var img = document.createElement('img');
-          img.src = URL.createObjectURL(file);
-          img.alt = file.name;
-          grid.appendChild(img);
+        var files = [].slice.call(input.files); input.value = '';
+        files.forEach(function (file) {
+          window.CPMS_PHOTOS.add(file).then(function (p) {
+            var img = document.createElement('img');
+            img.src = URL.createObjectURL(p.blob); img.alt = 'Photo just taken';
+            grid.insertBefore(img, grid.firstChild);
+            msg.textContent = 'Saved to the Gallery.';
+          }).catch(function () { msg.textContent = 'This photo could not be saved on this device.'; });
         });
-        if (grid.children.length) empty.hidden = true;
-        input.value = '';
       });
     })();
   </script>

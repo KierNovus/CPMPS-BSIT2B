@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Punch list · CPMS</title>
+  <link rel="stylesheet" href="placement.css">
+  <link rel="stylesheet" href="punchlist.css">
+  <link rel="stylesheet" href="flow.css">
+  <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('cpms-theme')||'light')}catch(e){}</script>
+</head>
+<body>
+  <div class="bud-bg" aria-hidden="true"><span class="a"></span><span class="b"></span></div>
+
+  <div class="app">
+
+    <!-- Sidebar: always visible on tablet+, slide-in drawer on phones -->
+    <aside class="sidebar" id="sidebar" aria-label="Project navigation">
+      <div class="sidebar__brand" role="img" aria-label="!GHOST Project Central Hub">
+        <svg viewBox="-2 -1 96 96" aria-hidden="true" focusable="false">
+          <rect class="lg-fill" x="12" y="18" width="68" height="6" rx="3"/>
+          <path class="lg-acc" fill="none" stroke-width="2" stroke-linecap="round" d="M33 8 L14 19 M33 8 L78 19"/>
+          <path class="lg-line" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M28 80 V24 M38 80 V24 M28 78 L38 66 L28 54 L38 42 L28 30"/>
+          <path class="lg-line" fill="none" stroke-width="2.5" stroke-linecap="round" d="M70 24 V46"/>
+          <rect class="lg-acc-fill" x="60" y="46" width="20" height="12" rx="2"/>
+          <rect class="lg-fill" x="16" y="80" width="34" height="6" rx="3"/>
+        </svg>
+        <span><b>!GHOST</b><small>PROJECT CENTRAL HUB</small></span>
+      </div>
+      <nav class="sidebar__nav" aria-label="Project sections">
+        <a class="side-item" href="user.html">Home</a>
+        <a class="side-item" href="file.html">File Manager</a>
+        <a class="side-item" href="gallery.html">Gallery</a>
+        <a class="side-item" href="rfi.html">RFIs</a>
+        <a class="side-item" href="report.html">Issues</a>
+        <a class="side-item" href="order.html">Change Orders</a>
+        <a class="side-item" href="punchlist.html" aria-current="page">Punch list</a>
+        <a class="side-item" href="notes.html">Notes</a>
+        <a class="side-item" href="project_report.html">Project reports</a>
+      </nav>
+    </aside>
+    <div class="scrim" aria-hidden="true"></div>
+
+    <div class="workspace">
+      <header class="home-nav">
+        <h1 class="home-nav__title">Punch list</h1>
+        <a class="glass-btn tablet-only" href="notification.html" aria-label="Notifications">
+          <span class="icon-slot" aria-hidden="true"><img src="nav.jpg" alt=""></span>
+        </a>
+        <a class="glass-btn glass-btn--tint" href="setting.html" aria-label="Settings">
+          <span class="icon-slot" aria-hidden="true"><img src="setting.jpg" alt=""></span>
+        </a>
+      </header>
+
+      <main class="dashboard">
+        <section class="project-summary">
+          <div class="project-summary__details">
+            <p class="project-summary__type">Small fixes to finish before hand over</p>
+          </div>
+          <button class="glass-btn phone-only" type="button" aria-label="Project menu"
+                  aria-controls="sidebar" aria-expanded="false" data-menu-toggle>
+            <span class="icon-slot" aria-hidden="true"><img src="menu-icon.svg" alt=""></span>
+          </button>
+        </section>
+
+        <div data-flow-as></div>
+
+        <div class="punch">
+
+          <!-- Summary -->
+          <section class="card glass punch-summary" aria-labelledby="sum-h">
+            <div class="punch-head">
+              <p class="punch-eyebrow" id="sum-h">Punch list overview</p>
+              <button class="btn btn--primary" type="button" popovertarget="newPunch">+ Add item</button>
+            </div>
+            <div class="punch-stats">
+              <div class="punch-stat" style="--c:#d64545"><small>Open</small><b id="sO">1</b><em>Not started</em></div>
+              <div class="punch-stat" style="--c:#c9820a"><small>In progress</small><b id="sP">1</b><em>Being fixed</em></div>
+              <div class="punch-stat" style="--c:#2e8b57"><small>Fixed</small><b id="sF">1</b><em>Checked and closed</em></div>
+              <div class="punch-stat"><small>Ready for hand over</small><b id="sR">33%</b><em id="sRn">1 of 3 items fixed</em></div>
+            </div>
+          </section>
+
+          <!-- Item list -->
+          <section class="card glass punch-issues" aria-labelledby="list-h">
+            <h2 class="card__heading" id="list-h">All items</h2>
+            <p class="card__text">Tap an item to see where it is, who fixes it and what happened.</p>
+
+            <div class="punch-filters" role="radiogroup" aria-label="Filter items">
+              <label class="punch-filter"><input type="radio" name="pf" id="f-all" checked>All <i id="cAll">3</i></label>
+              <label class="punch-filter"><input type="radio" name="pf" id="f-open">Open <i id="cOpen">1</i></label>
+              <label class="punch-filter"><input type="radio" name="pf" id="f-prog">In progress <i id="cProg">1</i></label>
+              <label class="punch-filter"><input type="radio" name="pf" id="f-done">Fixed <i id="cDone">1</i></label>
+            </div>
+
+            <ul data-flow-list="punch" hidden></ul>
+            <ul class="punch-list">
+              <li class="punch-item" data-s="open" style="--c:#d64545;--i:0">
+                <details>
+                  <summary>
+                    <span><span class="punch-item__id">#003 · Painting</span><b>Water stain on ceiling</b><small>Level 2 corridor · Santos Plumbing</small></span>
+                    <span class="punch-item__right"><span class="punch-pill" style="--p:#c9820a">Open</span><small>Due Dec 10</small></span>
+                    <svg class="punch-item__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                  </summary>
+                  <div class="punch-item__body">
+                    <p>Stain near the pipe sleeve. Check for a leak, then repaint.</p>
+                    <div class="punch-details">
+                      <div><small>Added by</small><b>Engr. Dela Cruz</b></div>
+                      <div><small>Fixed by</small><b>Santos Plumbing</b></div>
+                      <div><small>Added</small><b>Dec 1, 2026</b></div>
+                      <div><small>Due</small><b>Dec 10, 2026</b></div>
+                    </div>
+                    <div class="punch-files"><span>ceiling-stain.jpg</span></div>
+                    <div data-flow="punch-003"></div>
+                  </div>
+                </details>
+              </li>
+
+              <li class="punch-item" data-s="prog" style="--c:#c9820a;--i:1">
+                <details>
+                  <summary>
+                    <span><span class="punch-item__id">#002 · Tiling</span><b>Cracked tile at the entrance</b><small>Level 1 entrance · Site team</small></span>
+                    <span class="punch-item__right"><span class="punch-pill" style="--p:#0088ff">In progress</span><small>Due Dec 8</small></span>
+                    <svg class="punch-item__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                  </summary>
+                  <div class="punch-item__body">
+                    <p>Two tiles cracked by equipment. Replacement tiles are on order.</p>
+                  </div>
+                </details>
+              </li>
+
+              <li class="punch-item" data-s="done" style="--c:#2e8b57;--i:2">
+                <details>
+                  <summary>
+                    <span><span class="punch-item__id">#001 · Carpentry</span><b>Door lock misaligned</b><small>Level 1 office · Site team</small></span>
+                    <span class="punch-item__right"><span class="punch-pill">Fixed</span><small>Nov 28</small></span>
+                    <svg class="punch-item__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                  </summary>
+                  <div class="punch-item__body">
+                    <p>Strike plate moved. Lock now closes and opens smoothly. Checked by the GC.</p>
+                  </div>
+                </details>
+              </li>
+            </ul>
+          </section>
+
+          <!-- By location -->
+          <section class="card glass punch-category" aria-labelledby="cat-h">
+            <h2 class="card__heading" id="cat-h">By location</h2>
+            <p class="card__text">Open and in-progress items only.</p>
+            <ul class="punch-bars">
+              <li style="--c:#0088ff;--w:100%"><span>Level 1</span><b>1</b></li>
+              <li style="--c:#c9820a;--w:100%"><span>Level 2</span><b>1</b></li>
+              <li style="--c:#2e8b57;--w:0%"><span>Level 3</span><b>0</b></li>
+            </ul>
+            <div class="punch-tip"><span><b>Tip:</b> walk the site with the client before hand over and add every small defect here.</span></div>
+            <div class="btn-row">
+              <a class="btn" href="camera.html">Take a photo</a>
+              <a class="btn" href="hand_over.html">Open Hand over</a>
+            </div>
+          </section>
+
+          <!-- Add item form (design demo) -->
+          <div class="punch-form" id="newPunch" popover aria-labelledby="np-h">
+            <header class="punch-form__head">
+              <h2 class="card__heading" id="np-h">Add punch item</h2>
+              <button class="glass-btn" type="button" popovertarget="newPunch" popovertargetaction="hide" aria-label="Close">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+              </button>
+            </header>
+            <div class="punch-form__body">
+              <label class="punch-field">Title<input id="pnT" placeholder="e.g. Scratch on window frame"></label>
+              <div class="punch-field-row">
+                <label class="punch-field">Location<input id="pnL" placeholder="e.g. Level 2, Room 204"></label>
+                <label class="punch-field">Trade
+                  <select id="pnR"><option>Painting</option><option>Tiling</option><option>Carpentry</option><option>Plumbing</option><option>Electrical</option></select>
+                </label>
+              </div>
+              <label class="punch-field">Send to (who fixes it or forwards it)<select id="pnTo" data-flow-people></select></label>
+              <label class="punch-field">What needs fixing<textarea id="pnD" rows="3" placeholder="Describe the defect"></textarea></label>
+              <label class="punch-field">Photos<input type="file" accept="image/*" capture="environment" multiple></label>
+            </div>
+            <footer class="punch-form__foot">
+              <button class="btn btn--primary" type="button" id="pnGo" popovertarget="newPunch" popovertargetaction="hide">Send item</button>
+              <button class="btn" type="button" popovertarget="newPunch" popovertargetaction="hide">Cancel</button>
+            </footer>
+          </div>
+
+        </div>
+      </main>
+    </div>
+
+    <!-- Floating buttons: Camera, AI assistant and Messages -->
+    <div class="floating">
+      <div class="floating__stack">
+        <div class="floating__item floating__item--camera">
+          <a href="camera.html" class="glass-btn glass-btn--lg" aria-label="Camera">
+            <span class="icon-slot" aria-hidden="true"><img src="cameralogo.jpg" alt=""></span>
+          </a>
+          <span class="floating__label" aria-hidden="true">Camera</span>
+        </div>
+        <div class="floating__item">
+          <a href="ai.html" class="glass-btn glass-btn--lg" aria-label="Project assistant">
+            <span class="icon-slot" aria-hidden="true"><img src="ai.jpg" alt=""></span>
+          </a>
+          <span class="floating__label" aria-hidden="true">AI</span>
+        </div>
+        <div class="floating__item">
+          <a href="message.html" class="glass-btn glass-btn--lg" aria-label="Messages">
+            <span class="icon-slot" aria-hidden="true"><img src="messages.jpg" alt=""></span>
+          </a>
+          <span class="floating__label" aria-hidden="true">Chat</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom navigation: phone only -->
+    <nav class="tab-bar" aria-label="Main">
+      <div class="tab-bar__pill">
+        <a class="tab" href="user.html">
+          <span class="icon-slot" aria-hidden="true"><img src="Home.jpg" alt=""></span>
+          <span class="tab__label">Home</span>
+        </a>
+        <a class="tab" href="camera.html">
+          <span class="icon-slot" aria-hidden="true"><img src="cameralogo.jpg" alt=""></span>
+          <span class="tab__label">Camera</span>
+        </a>
+        <a class="tab" href="notification.html">
+          <span class="icon-slot" aria-hidden="true"><img src="nav.jpg" alt=""></span>
+          <span class="tab__label">Notifications</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+  <script src="nav.js"></script>
+  <script src="flow.js"></script>
+  <script>
+    (function () {
+      var go = document.getElementById('pnGo'); if (!go) return;
+      var $ = function (i) { return document.getElementById(i); };
+      go.addEventListener('click', function () {
+        var loc = $('pnL').value.trim(), body = ($('pnD').value.trim() || 'No description.') + (loc ? ' Location: ' + loc + '.' : '') + ' Trade: ' + $('pnR').value + '.';
+        window.CPMS_FLOW.create('punch', 'Punch: ' + ($('pnT').value.trim() || 'Untitled'), body, $('pnTo').value);
+        $('pnT').value = $('pnD').value = $('pnL').value = '';
+      });
+    })();
+
+    // Keeps the counts, chips and filter in step with the approval chain
+    (function () {
+      var F = window.CPMS_FLOW, $ = function (i) { return document.getElementById(i); };
+      function update() {
+        var c = { open: 0, prog: 0, done: 0 };
+        // the demo row linked to the chain: Fixed once the chain is finished
+        [].forEach.call(document.querySelectorAll('.punch-item'), function (li) {
+          var host = li.querySelector('[data-flow]'), it = host && F.get(host.dataset.flow);
+          if (it && it.done) {
+            li.dataset.s = 'done'; li.style.setProperty('--c', '#2e8b57');
+            var pill = li.querySelector('.punch-pill'); pill.textContent = 'Fixed'; pill.style.removeProperty('--p');
+          }
+          c[li.dataset.s]++;
+        });
+        // items created on this page
+        var mine = F.items().filter(function (i) { return i.kind === 'punch' && i.id.indexOf('new-') === 0; });
+        [].forEach.call(document.querySelectorAll('ul[data-flow-list="punch"] .flowcard'), function (li, k) {
+          var it = mine[k]; if (!it) return;
+          li.dataset.s = it.done ? 'done' : 'open'; c[li.dataset.s]++;
+        });
+        var all = c.open + c.prog + c.done, pct = all ? Math.round(c.done / all * 100) : 0;
+        $('sO').textContent = c.open; $('sP').textContent = c.prog; $('sF').textContent = c.done;
+        $('sR').textContent = pct + '%'; $('sRn').textContent = c.done + ' of ' + all + ' items fixed';
+        $('cAll').textContent = all; $('cOpen').textContent = c.open; $('cProg').textContent = c.prog; $('cDone').textContent = c.done;
+      }
+      F.hooks.push(update); update();
+    })();
+  </script>
+</body>
+</html>

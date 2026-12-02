@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Home · CPMS</title>
+  <link rel="stylesheet" href="placement.css">
+</head>
+<body>
+  <div class="app">
+
+    <!-- Sidebar: always visible on tablet+, slide-in drawer on phones -->
+    <aside class="sidebar" id="sidebar" aria-label="Project navigation">
+      <div class="sidebar__brand" role="img" aria-label="!GHOST Project Central Hub">
+        <svg viewBox="-2 -1 96 96" aria-hidden="true" focusable="false">
+          <rect class="lg-fill" x="12" y="18" width="68" height="6" rx="3"/>
+          <path class="lg-acc" fill="none" stroke-width="2" stroke-linecap="round" d="M33 8 L14 19 M33 8 L78 19"/>
+          <path class="lg-line" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M28 80 V24 M38 80 V24 M28 78 L38 66 L28 54 L38 42 L28 30"/>
+          <path class="lg-line" fill="none" stroke-width="2.5" stroke-linecap="round" d="M70 24 V46"/>
+          <rect class="lg-acc-fill" x="60" y="46" width="20" height="12" rx="2"/>
+          <rect class="lg-fill" x="16" y="80" width="34" height="6" rx="3"/>
+        </svg>
+        <span><b>!GHOST</b><small>PROJECT CENTRAL HUB</small></span>
+      </div>
+      <nav class="sidebar__nav" aria-label="Project sections">
+        <a class="side-item" href="user.html" aria-current="page">Home</a>
+        <a class="side-item" href="file.html">File Manager</a>
+        <a class="side-item" href="gallery.html">Gallery</a>
+        <a class="side-item" href="rfi.html">RFIs</a>
+        <a class="side-item" href="report.html">Issues</a>
+        <a class="side-item" href="order.html">Change Orders</a>
+        <a class="side-item" href="punchlist.html">Punch list</a>
+        <a class="side-item" href="notes.html">Notes</a>
+        <a class="side-item" href="project_report.html">Project reports</a>
+      </nav>
+    </aside>
+    <div class="scrim" aria-hidden="true"></div>
+
+    <div class="workspace">
+      <header class="home-nav">
+        <h1 class="home-nav__title">Home</h1>
+        <a class="glass-btn tablet-only" href="notification.html" aria-label="Notifications">
+          <span class="icon-slot" aria-hidden="true"><img src="nav.jpg" alt=""></span>
+        </a>
+        <a class="glass-btn glass-btn--tint" href="setting.html" aria-label="Settings">
+          <span class="icon-slot" aria-hidden="true"><img src="setting.jpg" alt=""></span>
+        </a>
+      </header>
+
+      <main class="dashboard">
+        <section class="project-summary">
+          <div class="project-summary__details">
+            <p class="project-summary__name">Project name</p>
+            <p class="project-summary__type">Commercial building</p>
+          </div>
+          <button class="glass-btn phone-only" type="button" aria-label="Project menu"
+                  aria-controls="sidebar" aria-expanded="false" data-menu-toggle>
+            <span class="icon-slot" aria-hidden="true"><img src="menu-icon.svg" alt=""></span>
+          </button>
+        </section>
+
+        <a class="card card--budget card--link" href="budget.html">
+          <h2 class="card__heading">Budget</h2>
+          <p class="card__text">View budget overview</p>
+        </a>
+
+        <a class="card card--calendar card--link" href="schedule.html">
+          <h2 class="card__heading">Calendar</h2>
+          <p class="card__text">View schedule and deadlines</p>
+        </a>
+      </main>
+    </div>
+
+    <!-- Floating buttons: AI assistant and Messages -->
+    <div class="floating">
+      <div class="floating__stack">
+        <div class="floating__item">
+          <a href="ai.html" class="glass-btn glass-btn--lg" aria-label="Project assistant">
+            <span class="icon-slot" aria-hidden="true"><img src="ai.jpg" alt=""></span>
+          </a>
+          <span class="floating__label" aria-hidden="true">AI</span>
+        </div>
+        <div class="floating__item">
+          <a href="message.html" class="glass-btn glass-btn--lg" aria-label="Messages">
+            <span class="icon-slot" aria-hidden="true"><img src="messages.jpg" alt=""></span>
+          </a>
+          <span class="floating__label" aria-hidden="true">Chat</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom navigation: phone only -->
+    <nav class="tab-bar" aria-label="Main">
+      <div class="tab-bar__pill">
+        <a class="tab tab--selected" href="user.html" aria-current="page">
+          <span class="icon-slot" aria-hidden="true"><img src="Home.jpg" alt=""></span>
+          <span class="tab__label">Home</span>
+        </a>
+        <a class="tab" href="camera.html">
+          <span class="icon-slot" aria-hidden="true"><img src="cameralogo.jpg" alt=""></span>
+          <span class="tab__label">Camera</span>
+        </a>
+        <a class="tab" href="notification.html">
+          <span class="icon-slot" aria-hidden="true"><img src="nav.jpg" alt=""></span>
+          <span class="tab__label">Notifications</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+  <script src="nav.js"></script>
+</body>
+</html>

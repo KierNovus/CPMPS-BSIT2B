@@ -5,16 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Change Orders · CPMS</title>
   <link rel="stylesheet" href="placement.css">
+  <link rel="stylesheet" href="order.css">
+  <link rel="stylesheet" href="flow.css">
   <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('cpms-theme')||'light')}catch(e){}</script>
 </head>
 <body>
+  <div class="bud-bg" aria-hidden="true"><span class="a"></span><span class="b"></span></div>
+
   <div class="app">
 
     <!-- Sidebar: always visible on tablet+, slide-in drawer on phones -->
     <aside class="sidebar" id="sidebar" aria-label="Project navigation">
-      <a class="glass-btn glass-btn--lg glass-btn--tint sidebar__account" href="user.html" aria-label="Home">
-        <span class="icon-slot" aria-hidden="true"><img src="websitelogo.jpg" alt=""></span>
-      </a>
+      <div class="sidebar__brand" role="img" aria-label="!GHOST Project Central Hub">
+        <svg viewBox="-2 -1 96 96" aria-hidden="true" focusable="false">
+          <rect class="lg-fill" x="12" y="18" width="68" height="6" rx="3"/>
+          <path class="lg-acc" fill="none" stroke-width="2" stroke-linecap="round" d="M33 8 L14 19 M33 8 L78 19"/>
+          <path class="lg-line" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M28 80 V24 M38 80 V24 M28 78 L38 66 L28 54 L38 42 L28 30"/>
+          <path class="lg-line" fill="none" stroke-width="2.5" stroke-linecap="round" d="M70 24 V46"/>
+          <rect class="lg-acc-fill" x="60" y="46" width="20" height="12" rx="2"/>
+          <rect class="lg-fill" x="16" y="80" width="34" height="6" rx="3"/>
+        </svg>
+        <span><b>!GHOST</b><small>PROJECT CENTRAL HUB</small></span>
+      </div>
       <nav class="sidebar__nav" aria-label="Project sections">
         <a class="side-item" href="user.html">Home</a>
         <a class="side-item" href="file.html">File Manager</a>
@@ -22,6 +34,7 @@
         <a class="side-item" href="rfi.html">RFIs</a>
         <a class="side-item" href="report.html">Issues</a>
         <a class="side-item" href="order.html" aria-current="page">Change Orders</a>
+        <a class="side-item" href="punchlist.html">Punch list</a>
         <a class="side-item" href="notes.html">Notes</a>
         <a class="side-item" href="project_report.html">Project reports</a>
       </nav>
@@ -42,8 +55,7 @@
       <main class="dashboard">
         <section class="project-summary">
           <div class="project-summary__details">
-            <p class="project-summary__name">Change Orders</p>
-
+            <p class="project-summary__type">Changes to scope, cost and time</p>
           </div>
           <button class="glass-btn phone-only" type="button" aria-label="Project menu"
                   aria-controls="sidebar" aria-expanded="false" data-menu-toggle>
@@ -51,14 +63,136 @@
           </button>
         </section>
 
-        <section class="card">
-          <h2 class="card__heading">Change Order</h2>
-          <p class="card__text">Submit and track change orders.</p>
-        </section>
+        <div data-flow-as></div>
+
+        <div class="order">
+
+          <!-- Summary (same numbers as the Budget page) -->
+          <section class="card glass order-summary" aria-labelledby="sum-h">
+            <div class="order-head">
+              <p class="order-eyebrow" id="sum-h">Contract impact</p>
+              <button class="btn btn--primary" type="button" popovertarget="newCO">+ New change order</button>
+            </div>
+            <div class="order-stats">
+              <div class="order-stat"><small>Original contract</small><b>₱48,000,000</b><em>Signed Jul 4, 2026</em></div>
+              <div class="order-stat" style="--c:#2e8b57"><small>Approved changes</small><b>+₱600,000</b><em>2 change orders</em></div>
+              <div class="order-stat" style="--c:#c9820a"><small>Pending</small><b>+₱275,000</b><em>1 awaiting client</em></div>
+              <div class="order-stat"><small>Revised contract</small><b>₱48,600,000</b><em>+1.3% · +9 days</em></div>
+            </div>
+          </section>
+
+          <!-- Waiting for approval -->
+          <section class="card glass order-approval" aria-labelledby="pend-h">
+            <div class="order-head">
+              <p class="order-eyebrow">Waiting for approval</p>
+              <span class="order-pill" style="--p:#d64545">Due Dec 4</span>
+            </div>
+            <h2 class="card__heading" id="pend-h" style="margin-top:6px">CO #003: Additional drainage at Level 1</h2>
+            <p class="card__text">Requested by Engr. Dela Cruz because water pools near the loading bay after heavy rain.</p>
+
+            <div data-flow="co-003"></div>
+
+            <div class="order-cost">
+              <div class="order-cost__row"><span>Materials</span><span>₱165,000</span></div>
+              <div class="order-cost__row"><span>Labor</span><span>₱80,000</span></div>
+              <div class="order-cost__row"><span>Equipment</span><span>₱30,000</span></div>
+              <div class="order-cost__row order-cost__row--total"><span>Cost impact</span><span>+₱275,000</span></div>
+              <div class="order-cost__row"><span>Time impact</span><span>+4 days</span></div>
+            </div>
+
+            <div class="btn-row"><a class="btn" href="budget.html">Open Budget</a><a class="btn" href="report.html">Issue #002</a></div>
+          </section>
+
+          <!-- Change order log -->
+          <section class="card glass order-log" aria-labelledby="log-h">
+            <h2 class="card__heading" id="log-h">Change order log</h2>
+            <p class="card__text">Tap a change order to see the reason and impact.</p>
+
+            <ul data-flow-list="co" hidden></ul>
+            <ul class="order-list">
+
+              <li class="order-item" style="--c:#c9820a;--i:1">
+                <details>
+                  <summary>
+                    <span><span class="order-item__id">#003 · Site condition</span><b>Additional drainage at Level 1</b><small>Approval due Dec 4</small></span>
+                    <span class="order-item__right"><span class="order-item__amount">+₱275,000</span><span class="order-pill">Pending</span></span>
+                    <svg class="order-item__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                  </summary>
+                  <div class="order-item__body">
+                    <p>See the details in "Waiting for approval".</p>
+                    <div class="order-details">
+                      <div><small>Cost</small><b>+₱275,000</b></div>
+                      <div><small>Time</small><b>+4 days</b></div>
+                      <div><small>Requested</small><b>Nov 26, 2026</b></div>
+                      <div><small>Linked</small><b>Issue #002</b></div>
+                    </div>
+                  </div>
+                </details>
+              </li>
+
+              <li class="order-item" style="--c:#2e8b57;--i:4">
+                <details>
+                  <summary>
+                    <span><span class="order-item__id">#002 · Design change</span><b>Opening for mezzanine stair</b><small>Approved Sep 22, 2026</small></span>
+                    <span class="order-item__right"><span class="order-item__amount">+₱350,000</span><span class="order-pill">Approved</span></span>
+                    <svg class="order-item__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                  </summary>
+                  <div class="order-item__body">
+                    <p>New slab opening with added beams for the mezzanine stair. Time +4 days.</p>
+                  </div>
+                </details>
+              </li>
+
+              <li class="order-item" style="--c:#2e8b57;--i:6">
+                <details>
+                  <summary>
+                    <span><span class="order-item__id">#001 · Client request</span><b>Added loading bay canopy</b><small>Approved Jul 24, 2026</small></span>
+                    <span class="order-item__right"><span class="order-item__amount">+₱250,000</span><span class="order-pill">Approved</span></span>
+                    <svg class="order-item__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                  </summary>
+                  <div class="order-item__body">
+                    <p>Steel canopy over the loading bay for rain cover. Time +5 days.</p>
+                  </div>
+                </details>
+              </li>
+            </ul>
+          </section>
+
+          <!-- New change order form (design demo: nothing is saved) -->
+          <div class="order-form" id="newCO" popover aria-labelledby="nc-h">
+            <header class="order-form__head">
+              <h2 class="card__heading" id="nc-h">New change order</h2>
+              <button class="glass-btn" type="button" popovertarget="newCO" popovertargetaction="hide" aria-label="Close">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+              </button>
+            </header>
+            <div class="order-form__body">
+              <label class="order-field">Title<input id="coT" placeholder="e.g. Extra outlets at Level 2 offices"></label>
+              <div class="order-field-row">
+                <label class="order-field">Reason
+                  <select><option>Client request</option><option>Design change</option><option>Site condition</option><option>Value engineering</option></select>
+                </label>
+                <label class="order-field">Linked issue or RFI<input placeholder="e.g. Issue #002"></label>
+              </div>
+              <label class="order-field">Send to (who approves or forwards it)<select id="coTo" data-flow-people></select></label>
+              <div class="order-field-row">
+                <label class="order-field">Cost impact (₱)<input type="number" inputmode="numeric" placeholder="0"></label>
+                <label class="order-field">Time impact (days)<input type="number" inputmode="numeric" placeholder="0"></label>
+              </div>
+              <label class="order-field">Description of the change<textarea id="coD" rows="4" placeholder="What changes, where, and why"></textarea></label>
+              <label class="order-field">Drawings and quotation<input type="file" multiple accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.dwg"></label>
+            </div>
+            <footer class="order-form__foot">
+              <button class="btn btn--primary" type="button" id="coGo" popovertarget="newCO" popovertargetaction="hide">Send for approval</button>
+              <button class="btn" type="button" popovertarget="newCO" popovertargetaction="hide">Cancel</button>
+            </footer>
+          </div>
+
+        </div>
       </main>
     </div>
 
-    <!-- Floating buttons: AI assistant and Messages -->
+    <!-- Floating buttons: Camera, AI assistant and Messages -->
     <div class="floating">
       <div class="floating__stack">
         <div class="floating__item floating__item--camera">
@@ -102,5 +236,28 @@
 
   </div>
   <script src="nav.js"></script>
+  <script src="flow.js"></script>
+  <script>
+    (function () {
+      var F = window.CPMS_FLOW, pill = document.querySelector('.order-approval .order-pill'), row = document.querySelector('.order-item .order-pill');
+      function sync() {
+        var it = F.get('co-003'); if (!it) return;
+        var due = document.querySelector('.order-approval .order-head .order-pill');
+        if (due) { due.textContent = it.done ? 'Approved' : 'Due Dec 4'; due.style.setProperty('--p', it.done ? '#2e8b57' : '#d64545'); }
+        if (row) { row.textContent = it.done ? 'Approved' : 'Pending'; row.style.setProperty('--p', it.done ? '#2e8b57' : '#c9820a'); }
+      }
+      F.hooks.push(sync); sync();
+    })();
+    (function () {
+      var go = document.getElementById('coGo'); if (!go) return;
+      var $ = function (i) { return document.getElementById(i); };
+      go.addEventListener('click', function () {
+        var t = $('coT').value.trim() || 'Untitled';
+        window.CPMS_FLOW.create('co', 'CO: ' + t, ($('coD').value.trim() || 'No description.'), $('coTo').value);
+        $('coT').value = $('coD').value = '';
+      });
+    })();
+  </script>
 </body>
 </html>
+

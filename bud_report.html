@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Budget Report · CPMS</title>
   <link rel="stylesheet" href="placement.css">
+  <link rel="stylesheet" href="reports.css">
   <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('cpms-theme')||'light')}catch(e){}</script>
 </head>
 <body>
@@ -12,9 +13,17 @@
 
     <!-- Sidebar: always visible on tablet+, slide-in drawer on phones -->
     <aside class="sidebar" id="sidebar" aria-label="Project navigation">
-      <a class="glass-btn glass-btn--lg glass-btn--tint sidebar__account" href="user.html" aria-label="Home">
-        <span class="icon-slot" aria-hidden="true"><img src="websitelogo.jpg" alt=""></span>
-      </a>
+      <div class="sidebar__brand" role="img" aria-label="!GHOST Project Central Hub">
+        <svg viewBox="-2 -1 96 96" aria-hidden="true" focusable="false">
+          <rect class="lg-fill" x="12" y="18" width="68" height="6" rx="3"/>
+          <path class="lg-acc" fill="none" stroke-width="2" stroke-linecap="round" d="M33 8 L14 19 M33 8 L78 19"/>
+          <path class="lg-line" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M28 80 V24 M38 80 V24 M28 78 L38 66 L28 54 L38 42 L28 30"/>
+          <path class="lg-line" fill="none" stroke-width="2.5" stroke-linecap="round" d="M70 24 V46"/>
+          <rect class="lg-acc-fill" x="60" y="46" width="20" height="12" rx="2"/>
+          <rect class="lg-fill" x="16" y="80" width="34" height="6" rx="3"/>
+        </svg>
+        <span><b>!GHOST</b><small>PROJECT CENTRAL HUB</small></span>
+      </div>
       <nav class="sidebar__nav" aria-label="Project sections">
         <a class="side-item" href="user.html">Home</a>
         <a class="side-item" href="file.html">File Manager</a>
@@ -22,6 +31,7 @@
         <a class="side-item" href="rfi.html">RFIs</a>
         <a class="side-item" href="report.html">Issues</a>
         <a class="side-item" href="order.html">Change Orders</a>
+        <a class="side-item" href="punchlist.html">Punch list</a>
         <a class="side-item" href="notes.html">Notes</a>
         <a class="side-item" href="project_report.html" aria-current="page">Project reports</a>
       </nav>
@@ -42,7 +52,7 @@
       <main class="dashboard">
         <section class="project-summary">
           <div class="project-summary__details">
-            <p class="project-summary__name">Budget Report</p>
+            <p class="project-summary__type">Contract, payments and change orders</p>
 
           </div>
           <button class="glass-btn phone-only" type="button" aria-label="Project menu"
@@ -51,13 +61,21 @@
           </button>
         </section>
 
-        <section class="card">
-          <h2 class="card__heading">Budget Report</h2>
-          <p class="card__text">View budget report details.</p>
-          <div class="btn-row">
-            <a class="btn" href="project_report.html">← All reports</a>
-          </div>
-        </section>
+        <div class="rep rep--2">
+          <section class="card">
+            <h2 class="card__heading">Contract</h2>
+            <div class="rep-rows" id="brRows" style="margin-top:8px"></div>
+          </section>
+          <section class="card">
+            <h2 class="card__heading">Payments</h2>
+            <div class="rep-stats" id="brStats"></div>
+          </section>
+          <section class="card rep-wide">
+            <h2 class="card__heading">Change orders</h2>
+            <ul class="rep-list" id="brCO"></ul>
+            <div class="btn-row"><a class="btn btn--primary" href="budget.html">Open Budget</a><a class="btn" href="order.html">Open Change Orders</a><a class="btn" href="project_report.html">← All reports</a></div>
+          </section>
+        </div>
       </main>
     </div>
 
@@ -105,5 +123,7 @@
 
   </div>
   <script src="nav.js"></script>
+  <script src="budget-data.js"></script>
+  <script src="reports.js"></script>
 </body>
 </html>

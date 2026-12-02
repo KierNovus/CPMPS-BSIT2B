@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>File Manager · CPMS</title>
   <link rel="stylesheet" href="placement.css">
+  <link rel="stylesheet" href="filemanager.css">
   <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('cpms-theme')||'light')}catch(e){}</script>
 </head>
 <body>
@@ -12,9 +13,17 @@
 
     <!-- Sidebar: always visible on tablet+, slide-in drawer on phones -->
     <aside class="sidebar" id="sidebar" aria-label="Project navigation">
-      <a class="glass-btn glass-btn--lg glass-btn--tint sidebar__account" href="user.html" aria-label="Home">
-        <span class="icon-slot" aria-hidden="true"><img src="websitelogo.jpg" alt=""></span>
-      </a>
+      <div class="sidebar__brand" role="img" aria-label="!GHOST Project Central Hub">
+        <svg viewBox="-2 -1 96 96" aria-hidden="true" focusable="false">
+          <rect class="lg-fill" x="12" y="18" width="68" height="6" rx="3"/>
+          <path class="lg-acc" fill="none" stroke-width="2" stroke-linecap="round" d="M33 8 L14 19 M33 8 L78 19"/>
+          <path class="lg-line" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M28 80 V24 M38 80 V24 M28 78 L38 66 L28 54 L38 42 L28 30"/>
+          <path class="lg-line" fill="none" stroke-width="2.5" stroke-linecap="round" d="M70 24 V46"/>
+          <rect class="lg-acc-fill" x="60" y="46" width="20" height="12" rx="2"/>
+          <rect class="lg-fill" x="16" y="80" width="34" height="6" rx="3"/>
+        </svg>
+        <span><b>!GHOST</b><small>PROJECT CENTRAL HUB</small></span>
+      </div>
       <nav class="sidebar__nav" aria-label="Project sections">
         <a class="side-item" href="user.html">Home</a>
         <a class="side-item" href="file.html" aria-current="page">File Manager</a>
@@ -22,6 +31,7 @@
         <a class="side-item" href="rfi.html">RFIs</a>
         <a class="side-item" href="report.html">Issues</a>
         <a class="side-item" href="order.html">Change Orders</a>
+        <a class="side-item" href="punchlist.html">Punch list</a>
         <a class="side-item" href="notes.html">Notes</a>
         <a class="side-item" href="project_report.html">Project reports</a>
       </nav>
@@ -51,15 +61,30 @@
           </button>
         </section>
 
-        <section class="card">
-          <h2 class="card__heading">Folder Name</h2>
-          <div class="btn-row">
-            <button class="btn btn--primary" type="button">New</button>
-            <button class="btn" type="button">Copy</button>
-            <button class="btn" type="button">Paste</button>
-            <button class="btn" type="button">Delete</button>
+        <!-- Parent box (white). Inside it: header + tools, then a gray panel that holds the page content -->
+        <div class="fm" id="fm">
+          <div class="fm__top">
+            <nav class="fm__crumbs" id="fmCrumbs" aria-label="Folder path"></nav>
+            <div class="fm__tools" role="toolbar" aria-label="File actions">
+              <button class="btn btn--primary" type="button" id="fmNew">New</button>
+              <button class="btn" type="button" id="fmCopy">Copy</button>
+              <button class="btn" type="button" id="fmPaste">Paste</button>
+              <button class="btn" type="button" id="fmDelete">Delete</button>
+            </div>
           </div>
-        </section>
+
+          <div class="fm__panel">
+            <form class="fm__new" id="fmNewForm" hidden>
+              <input class="fm__input" id="fmNewName" type="text" placeholder="Folder name" aria-label="New folder name" autocomplete="off">
+              <button class="btn btn--primary" type="submit">Create</button>
+              <button class="btn" type="button" id="fmNewCancel">Cancel</button>
+            </form>
+            <ul class="fm__list" id="fmList"></ul>
+            <p class="fm__empty" id="fmEmpty" hidden>This folder is empty. Tap New to add a folder.</p>
+          </div>
+
+          <div class="fm__status" id="fmStatus" role="status" aria-live="polite"></div>
+        </div>
       </main>
     </div>
 
@@ -107,5 +132,6 @@
 
   </div>
   <script src="nav.js"></script>
+  <script src="filemanager.js"></script>
 </body>
 </html>

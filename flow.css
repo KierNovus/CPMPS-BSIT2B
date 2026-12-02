@@ -1,0 +1,39 @@
+/* Approval chain (flow.js). Load AFTER placement.css. Uses the same tokens as the rest of the site. */
+.flowas { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 8px 14px; border-radius: 16px; border: 1px dashed var(--border-color); font-size: 13px; color: var(--text-secondary); }
+.flowas label { display: flex; align-items: center; gap: 8px; }
+.flowas select, .flow select { padding: 6px 10px; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg); color: var(--text); font: inherit; font-size: 14px; max-width: 100%; }
+
+.flow { display: grid; gap: 10px; margin-top: 12px; min-width: 0; }
+.flow__status { font-size: 14px; font-weight: 700; }
+.flow__chain { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.flow__chain span { padding: 5px 12px; border-radius: 999px; font-size: 13px; border: 1px solid var(--border-color); background: var(--bg); }
+.flow__chain span.is-here { background: var(--light-blue); color: var(--on-accent); font-weight: 700; border-color: transparent; }
+.flow__chain i { font-style: normal; color: var(--text-secondary); }
+.flow__files { display: flex; flex-wrap: wrap; gap: 6px; }
+.flow__files span { padding: 4px 10px; border-radius: 10px; font-size: 12.5px; background: color-mix(in srgb, var(--accent-blue) 14%, transparent); color: var(--accent-blue); }
+
+.flow__log { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.flow__log li { position: relative; padding-left: 20px; font-size: 13px; line-height: 1.4; color: var(--text-secondary); }
+.flow__log li::before { content: ""; position: absolute; left: 0; top: 5px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent-blue); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-blue) 18%, transparent); }
+.flow__log li:not(:last-child)::after { content: ""; position: absolute; left: 4px; top: 17px; bottom: -9px; width: 1px; background: var(--border-color); }
+.flow__log b { color: var(--text); font-weight: 600; }
+.flow__log small { display: block; font-size: 11.5px; }
+.flow__log p { margin-top: 2px; color: var(--text); font-size: 13.5px; }
+
+.flow__act { display: grid; gap: 10px; padding: 14px; border-radius: 18px; border: 1px solid var(--accent-blue); }
+.flow__act textarea { width: 100%; padding: 10px 14px; border: 1px solid var(--border-color); border-radius: 14px; background: var(--bg); color: var(--text); font: inherit; font-size: 16px; }
+.flow__row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.flow__row select { flex: 1 1 180px; }
+.flow__wait { font-size: 13px; color: var(--text-secondary); }
+
+/* Cards for requests created on the page */
+.flowcard { list-style: none; overflow: hidden; border-radius: 16px; border: 1px solid var(--border-color); background: color-mix(in srgb, var(--text) 4%, var(--surface)); box-shadow: inset 4px 0 0 var(--accent-blue); }
+.flowcard summary { display: grid; gap: 2px; padding: 12px 16px; cursor: pointer; list-style: none; }
+.flowcard summary::-webkit-details-marker { display: none; }
+.flowcard summary b { font-size: 14.5px; }
+.flowcard summary small { font-size: 12px; color: var(--text-secondary); }
+.flowcard details > div, .flowcard .flow__body { margin: 0; padding: 0 16px 16px; }
+.flowcard .flow__body { padding-bottom: 0; font-size: 14px; line-height: 1.45; }
+ul[data-flow-list] { display: grid; gap: 10px; margin: 16px 0 0; padding: 0; }
+ul[data-flow-list][hidden] { display: none; }
+.order-item__body .flow, .report-item__body .flow { margin-top: 0; }
